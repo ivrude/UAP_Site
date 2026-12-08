@@ -64,6 +64,13 @@ SVG-логотипи перевіряються на скрипти й зовн�
 docker compose exec web python manage.py rebuild_images   # перегенерувати мініатюри (після деплою/зміни розмірів)
 ```
 
+## SEO
+
+- `DJANGO_SITE_URL` — публічна адреса сайту (`https://…`) для canonical, Open Graph і sitemap; порожня → береться з запиту.
+- `DJANGO_SEO_INDEX=1` — **лише на продакшені**. Інакше `robots.txt` віддає `Disallow: /`, а сторінки мають `noindex`.
+- `/sitemap.xml` (обидві мови, hreflang), `/robots.txt`; JSON-LD: `Organization` (головна), `BreadcrumbList`, `NewsArticle`.
+- Картинка для соцмереж за замовчуванням: `static/img/og-default.png` (1200×630).
+
 ## Команди
 
 ```bash
