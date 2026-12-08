@@ -1,0 +1,17 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# TODO: official English company name — not given in the prototype #}
+  <title>{% block title %}Укратомприлад — {% translate "Корпорація «Українські атомні прилади та системи»" %}{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{% translate "Перейти до змісту" %}</a>
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
