@@ -1,0 +1,29 @@
+# Local-only project docs (kept out of git by owner's decision)
+CLAUDE.md
+design/uap-vidkrytka.html
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+media/
+staticfiles/
+*.sqlite3
+
+# DB dumps
+*.dump
+*.sql.gz
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
