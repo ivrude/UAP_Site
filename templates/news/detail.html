@@ -12,7 +12,7 @@
 </div></section>
 <section class="detail"><div class="wrap">
   {% if post.cover %}<div class="photo cover has-img">{% picture post.cover post.cover_alt sizes="(max-width:70em) 100vw, 1072px" eager=True %}</div>{% endif %}
-  <div class="prose narrow{% if not post.cover %} first{% endif %}">{{ post.body|safe }}</div>
+  <div class="prose narrow{% if not post.cover %} first{% endif %}">{{ post.body|rich }}</div>
   <div class="narrow"><a class="back" href="{% url 'news:list' %}">{% translate "← Усі новини" %}</a></div>
 </div></section>
 {% if others %}

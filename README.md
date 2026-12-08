@@ -15,6 +15,7 @@ Django-сайт-візитівка (UA/EN) з адмінкою для співр
 | django-modeltranslation | 0.20.6 | поля UA/EN, EN → fallback на UA |
 | django-ckeditor-5 | 0.2.20 | rich text в адмінці |
 | Pillow | 13.0.0 | зображення |
+| nh3 | 0.3.8 | очищення HTML з rich text (захист від XSS) |
 | django-tasks | 0.12.0 | бекпорт `django.tasks` з Django 6.0 (фонові задачі) |
 | django-tasks-db | 0.13.0 | черга задач у PostgreSQL + `db_worker` |
 | GSAP + ScrollTrigger | 3.12.7 | анімації (локально в `static/vendor/`, стандартна безкоштовна ліцензія GSAP) |

@@ -25,7 +25,7 @@
   {% elif project.cover %}
   <div class="photo cover has-img">{% picture project.cover project.cover_alt sizes="(max-width:70em) 100vw, 1072px" eager=True %}</div>
   {% endif %}
-  <div class="prose narrow{% if not has_media %} first{% endif %}">{{ project.body|safe }}</div>
+  <div class="prose narrow{% if not has_media %} first{% endif %}">{{ project.body|rich }}</div>
   <div class="narrow"><a class="back" href="{% url 'projects:list' %}">{% translate "← Усі проєкти" %}</a></div>
 </div></section>
 {% endwith %}

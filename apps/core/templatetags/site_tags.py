@@ -14,6 +14,13 @@ def lang_url(context, lang_code):
     return f"{url}?{query}" if query else url
 
 
+@register.filter
+def rich(value):
+    """Rich text from the admin, sanitised against an allow-list (use instead of ``|safe``)."""
+    from apps.core.html import safe_html
+    return safe_html(value)
+
+
 @register.simple_tag(takes_context=True)
 def nav_current(context, section):
     """``aria-current="page"`` for the main-menu item of the current section."""

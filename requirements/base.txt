@@ -8,3 +8,4 @@ django-ckeditor-5==0.2.20        # rich text editor in admin
 Pillow==13.0.0                   # image validation, thumbnails
 django-tasks==0.12.0             # backport of Django 6.0 django.tasks (background tasks API)
 django-tasks-db[compat]==0.13.0  # database (PostgreSQL) queue backend + db_worker command
+nh3==0.3.8                       # server-side HTML sanitising of rich text (XSS)

@@ -10,7 +10,7 @@
 </div></section>
 <section class="listsec"><div class="wrap">
   {% if site_settings.privacy_body %}
-  <div class="prose narrow first">{{ site_settings.privacy_body|safe }}</div>
+  <div class="prose narrow first">{{ site_settings.privacy_body|rich }}</div>
   {% else %}
   {# TODO: legal text from the client (Settings → Privacy policy in the admin) #}
   <div class="prose narrow first"><p>{% translate "Текст політики конфіденційності буде додано найближчим часом." %}</p></div>

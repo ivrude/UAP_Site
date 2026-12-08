@@ -10,7 +10,7 @@
   <p>{{ vacancy.summary }}</p>
 </div></section>
 <section class="listsec"><div class="wrap">
-  <div class="prose narrow first">{{ vacancy.body|safe }}</div>
+  <div class="prose narrow first">{{ vacancy.body|rich }}</div>
   <div class="narrow act-row"><a class="btn" href="{% url 'core:home' %}?vacancy={{ vacancy.slug }}#contacts">{% translate "Відгукнутися" %}</a><a class="back" href="{% url 'vacancies:list' %}">{% translate "← Усі вакансії" %}</a></div>
 </div></section>
 {% endblock %}
