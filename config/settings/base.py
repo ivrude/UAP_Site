@@ -21,6 +21,8 @@ INSTALLED_APPS = [
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
     "django_ckeditor_5",
+    "django_tasks",
+    "django_tasks_db",
     "apps.core",
     "apps.projects",
     "apps.partners",
@@ -173,3 +175,9 @@ CONTACT_RATE_WINDOW = env_int("CONTACT_RATE_WINDOW", 600)        # seconds
 CONTACT_MIN_FILL_SECONDS = env_int("CONTACT_MIN_FILL_SECONDS", 3)
 # Number of reverse proxies in front of the app whose X-Forwarded-For can be trusted (0 = use REMOTE_ADDR).
 TRUSTED_PROXY_COUNT = env_int("DJANGO_TRUSTED_PROXY_COUNT", 0)
+
+# Background tasks (django-tasks backport of Django 6.0 django.tasks): queue in PostgreSQL,
+# executed by the separate `worker` service (`manage.py db_worker`).
+TASKS = {
+    "default": {"BACKEND": env_str("TASKS_BACKEND", "django_tasks_db.DatabaseBackend")},
+}
