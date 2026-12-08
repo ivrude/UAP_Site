@@ -17,6 +17,8 @@ services:
 
   web:
     build: .
+    image: uap-site
+    pull_policy: build               # always built locally, never pulled
     restart: unless-stopped
     env_file: .env
     depends_on:
@@ -26,6 +28,26 @@ services:
       - "8000:8000"
     volumes:
       - media:/app/media
+
+  # Background tasks (contact form emails): same image, runs `manage.py db_worker`.
+  worker:
+    image: uap-site
+    pull_policy: never               # built locally by `web`
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DJANGO_MIGRATE_ON_START: "0"   # migrations are applied by `web`
+    command: ["python", "manage.py", "db_worker", "--interval", "2"]
+    depends_on:
+      web:
+        condition: service_healthy   # web has applied migrations
+    stop_grace_period: 30s           # lets a running task finish on SIGTERM
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "check_task_queue", "--max-wait", "300"]
+      interval: 60s
+      timeout: 20s
+      start_period: 30s
+      retries: 3
 
 volumes:
   pgdata:
