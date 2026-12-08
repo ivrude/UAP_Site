@@ -144,6 +144,17 @@ UNSAFE_SVGS = {
     "entity": b'<!DOCTYPE svg [<!ENTITY a "aaaa">]><svg xmlns="http://www.w3.org/2000/svg">&a;</svg>',
     "css-url": b'<svg xmlns="http://www.w3.org/2000/svg"><style>rect{fill:url( "https://evil.example/x" )}</style></svg>',
     "not-svg": b'<html><body>hi</body></html>',
+    "animate-href": b'<svg xmlns="http://www.w3.org/2000/svg"><a><animate attributeName="href" '
+                    b'values="java&#9;script:alert(1)"/><text>x</text></a></svg>',
+    "set-handler": b'<svg xmlns="http://www.w3.org/2000/svg"><set attributeName="onmouseover" to="alert(1)"/></svg>',
+    "utf16-doctype": ('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE svg [<!ENTITY a "b">]>'
+                      '<svg xmlns="http://www.w3.org/2000/svg"><text>&a;</text></svg>').encode("utf-16"),
+    "latin1-declared": b'<?xml version="1.0" encoding="ISO-8859-1"?><svg xmlns="http://www.w3.org/2000/svg"/>',
+    "xml-stylesheet": b'<?xml-stylesheet href="https://evil.example/x.xsl" type="text/xsl"?>'
+                      b'<svg xmlns="http://www.w3.org/2000/svg"/>',
+    "tab-in-scheme": b'<svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(#a)" '
+                     b'filter="java&#10;script:alert(1)"/></svg>',
+    "vbscript": b'<svg xmlns="http://www.w3.org/2000/svg"><a href="vbscript:x"><text>x</text></a></svg>',
 }
 
 

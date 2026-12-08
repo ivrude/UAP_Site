@@ -53,7 +53,17 @@ def _check_raster(file):
         raise ValidationError(_("Дозволені формати: JPEG, PNG, WebP."), code="invalid_format")
 
 
-_SVG_FORBIDDEN_TAGS = {"script", "foreignobject", "iframe", "embed", "object", "handler", "listener"}
+# Scripting, embedded documents, and SMIL animation (it can rewrite attributes, e.g. href, after the check).
+_SVG_FORBIDDEN_TAGS = {
+    "script", "foreignobject", "iframe", "embed", "object", "handler", "listener",
+    "animate", "set", "animatemotion", "animatetransform", "animatecolor",
+}
+_SVG_BAD_SCHEMES = ("javascript:", "vbscript:", "data:")
+# Processing instructions other than the XML declaration (e.g. <?xml-stylesheet href="…"?> loads XSLT).
+_SVG_PI = re.compile(r"<\?(?!xml[\s?])", re.I)
+_SVG_ENCODING = re.compile(r"""<\?xml[^>]*\bencoding\s*=\s*["']([^"']+)""", re.I)
+# Browsers ignore whitespace and control characters inside URLs: "java&#9;script:" still runs.
+_URL_JUNK = re.compile(r"[\x00-\x20\x7f]+")
 
 
 def _check_svg(file):
@@ -63,26 +73,37 @@ def _check_svg(file):
     error = ValidationError(
         _("SVG містить небезпечні елементи (скрипти, обробники подій або зовнішні посилання). "
           "Збережіть логотип як PNG або очистіть SVG."), code="unsafe_svg")
-    lowered = data.lower()
-    if b"<!doctype" in lowered or b"<!entity" in lowered:
+    broken = ValidationError(_("Файл SVG пошкоджений."), code="invalid_svg")
+    not_utf8 = ValidationError(_("Збережіть SVG у кодуванні UTF-8."), code="invalid_svg")
+    # Only UTF-8: the text checks below must see exactly what the XML parser will read
+    # (a UTF-16 file hides "<!DOCTYPE" from a byte search).
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise not_utf8
+    declared = _SVG_ENCODING.search(text)
+    if declared and declared.group(1).strip().lower() not in ("utf-8", "utf8"):
+        raise not_utf8
+    lowered = text.lower()
+    if "<!doctype" in lowered or "<!entity" in lowered or _SVG_PI.search(text):
         raise error
     try:
-        root = ET.fromstring(data)
+        root = ET.fromstring(text.encode("utf-8"))
     except ET.ParseError:
-        raise ValidationError(_("Файл SVG пошкоджений."), code="invalid_svg")
+        raise broken
     if root.tag.rsplit("}", 1)[-1].lower() != "svg":
-        raise ValidationError(_("Файл SVG пошкоджений."), code="invalid_svg")
+        raise broken
     for el in root.iter():
         if el.tag.rsplit("}", 1)[-1].lower() in _SVG_FORBIDDEN_TAGS:
             raise error
         for attr, value in el.attrib.items():
             local = attr.rsplit("}", 1)[-1].lower()
-            v = value.strip().lower()
-            if local.startswith("on") or "javascript:" in v:
+            v = _URL_JUNK.sub("", value).lower()
+            if local.startswith("on") or any(scheme in v for scheme in _SVG_BAD_SCHEMES):
                 raise error
             if local == "href" and v and not v.startswith("#"):
                 raise error
-            if local == "style" and _unsafe_css(v):
+            if local == "style" and _unsafe_css(value.lower()):
                 raise error
         if el.tag.rsplit("}", 1)[-1].lower() == "style" and _unsafe_css((el.text or "").lower()):
             raise error
