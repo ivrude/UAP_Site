@@ -133,7 +133,7 @@ header .wrap{max-width:1480px}
 .contact .eyebrow{color:var(--signal)}
 form{background:var(--surface);color:var(--text);border-radius:var(--r);padding:32px;display:grid;gap:16px}
 label{font-size:0.875rem;font-weight:500;display:grid;gap:8px}
-label:not(.check):has(:required)>span::after{content:" *";color:var(--muted)}
+label:not(.check):has(:required)>span:first-child::after{content:" *";color:var(--muted)}
 input,select,textarea{font:400 1rem var(--font);min-height:48px;padding:12px;border:1px solid var(--field-line);border-radius:var(--r-ctl);background:var(--bg);color:var(--text);width:100%;transition:border-color var(--t-fast) var(--ease)}
 input:hover,select:hover,textarea:hover{border-color:var(--muted)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
@@ -317,3 +317,26 @@ a.chip:hover{border-color:var(--field-line);color:var(--text)}
   .logo{flex-shrink:1;min-width:0}
   .logo img{max-width:100%;height:auto;max-height:28px}
 }
+
+/* ===== 13. Contact form states ===== */
+:root{--error:#a3261c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--error:#ff9b8f}}
+:root[data-theme="dark"]{--error:#ff9b8f}
+.field-error{display:block;color:var(--error);font-size:0.875rem;font-weight:500}
+.field-error::before{content:"⚠ " / ""}
+[aria-invalid="true"]{border-color:var(--error);border-width:2px}
+.form-msg{border-radius:var(--r-ctl);padding:12px 16px;font-size:0.9375rem;border:1px solid}
+.form-msg:focus{outline:2px solid var(--accent);outline-offset:2px}
+.form-msg p{margin:0 0 4px}
+.form-msg ul{margin:0;padding-left:20px}
+.form-msg a{color:inherit}
+.form-msg.ok{background:#e6f4ec;border-color:#1f6f44;color:#14432a}
+.form-msg.err{background:#fbeceb;border-color:#a3261c;color:#7a1d15}
+.check-wrap{display:grid;gap:8px}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+form{position:relative}
+/* The form sits on a light surface inside the dark contact section */
+.contact form p{color:inherit}
+.contact form .note{color:var(--muted)}
+.contact form .check a{color:var(--accent)}
+.contact form .form-msg a{color:inherit}

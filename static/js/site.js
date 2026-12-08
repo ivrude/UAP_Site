@@ -76,3 +76,14 @@
     update();
   });
 })();
+
+/* Contact form: the #form-msg anchor focuses the result message natively; this is a fallback
+   for browsers that don't focus fragment targets. */
+(function () {
+  var msg = document.getElementById("form-msg");
+  if (msg && location.hash === "#form-msg") {
+    window.addEventListener("load", function () {
+      if (document.activeElement !== msg) msg.focus();
+    });
+  }
+})();
