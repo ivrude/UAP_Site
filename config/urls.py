@@ -14,6 +14,9 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
+    path("projects/", include("apps.projects.urls")),
+    path("news/", include("apps.news.urls")),
+    path("vacancies/", include("apps.vacancies.urls")),
     prefix_default_language=True,
 )
 
