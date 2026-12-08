@@ -206,5 +206,7 @@ _CSP_COMMON = ("object-src 'none'; base-uri 'self'; form-action 'self'; frame-an
 CSP_PUBLIC = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " + _CSP_COMMON
 CSP_ADMIN = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
              "img-src 'self' data: blob:; " + _CSP_COMMON)
+# Uploaded files opened directly (same value nginx must set for /media/ in production).
+CSP_MEDIA = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
 PERMISSIONS_POLICY = ("accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), "
                       "microphone=(), payment=(), usb=()")

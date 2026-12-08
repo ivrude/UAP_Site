@@ -215,3 +215,22 @@ class IpBucketTests(TestCase):
             self.client.post("/uk/contact/", {"name": "x"}, REMOTE_ADDR=f"2001:db8:9:9::{i + 1}")
         r = self.client.post("/uk/contact/", {"name": "x"}, REMOTE_ADDR="2001:db8:9:9::77")
         self.assertEqual(r.status_code, 429)
+
+
+class MediaHeadersTests(TestCase):
+    def headers_for(self, path):
+        from django.http import HttpResponse
+        from django.test import RequestFactory
+
+        from apps.core.middleware import SecurityHeadersMiddleware
+
+        return SecurityHeadersMiddleware(lambda request: HttpResponse("x"))(RequestFactory().get(path)).headers
+
+    def test_media_files_sandboxed(self):
+        csp = self.headers_for("/media/partners/logo.svg")["Content-Security-Policy"]
+        self.assertEqual(csp, "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+
+    def test_other_paths_keep_their_policies(self):
+        self.assertIn("script-src 'self';", self.headers_for("/uk/")["Content-Security-Policy"])
+        self.assertIn("'unsafe-inline'", self.headers_for("/admin/")["Content-Security-Policy"])
+        self.assertNotIn("sandbox", self.headers_for("/uk/media/")["Content-Security-Policy"])

@@ -5,7 +5,9 @@ class SecurityHeadersMiddleware:
     """Content-Security-Policy and Permissions-Policy (Django 5.2 has no built-in CSP).
 
     The public site uses only its own files (no inline scripts or styles), so it gets a strict policy;
-    the admin and CKEditor need inline styles and get a looser one. A header already set by a view wins.
+    the admin and CKEditor need inline styles and get a looser one. Uploaded files under MEDIA_URL (served by
+    Django only when DJANGO_SERVE_MEDIA=1; in production nginx sets the same header) get a sandbox, so an
+    SVG or PDF opened directly can run nothing. A header already set by a view wins.
     """
 
     ADMIN_PREFIXES = ("/admin/", "/ckeditor5/")
@@ -15,8 +17,12 @@ class SecurityHeadersMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        admin = request.path.startswith(self.ADMIN_PREFIXES)
-        policy = settings.CSP_ADMIN if admin else settings.CSP_PUBLIC
+        if request.path.startswith(settings.MEDIA_URL):
+            policy = settings.CSP_MEDIA
+        elif request.path.startswith(self.ADMIN_PREFIXES):
+            policy = settings.CSP_ADMIN
+        else:
+            policy = settings.CSP_PUBLIC
         if policy:
             response.headers.setdefault("Content-Security-Policy", policy)
         if settings.PERMISSIONS_POLICY:

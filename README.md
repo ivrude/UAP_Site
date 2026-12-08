@@ -80,7 +80,7 @@ docker compose exec web python manage.py rebuild_images   # перегенеру
 - Сесія адмінки триває `DJANGO_SESSION_AGE` (8 год), а не 2 тижні, як типово в Django.
 - Контактна форма: honeypot, мітка часу, ліміт `CONTACT_RATE_LIMIT` (5) прийнятих і `CONTACT_INVALID_LIMIT` (30) відхилених відправок з одного IP за `CONTACT_RATE_WINDOW` (600 с). Для IPv6 усі ліміти рахуються за мережею /64.
 - Завантаження зображень у текст CKEditor вимкнено (`/ckeditor5/image_upload/` завжди повертає 403): фото додаються лише через поля моделей з перевіркою вмісту.
-- Заголовки `Content-Security-Policy` і `Permissions-Policy` ставить `apps.core.middleware.SecurityHeadersMiddleware` (`CSP_PUBLIC` / `CSP_ADMIN` у `base.py`). Публічні сторінки: лише власні файли, без inline-скриптів і стилів — не додавайте в шаблони `style="…"` чи `<script>` без `src`. nginx не повинен дублювати CSP для відповідей Django (лише для `/media/`).
+- Заголовки `Content-Security-Policy` і `Permissions-Policy` ставить `apps.core.middleware.SecurityHeadersMiddleware` (`CSP_PUBLIC` / `CSP_ADMIN` у `base.py`). Публічні сторінки: лише власні файли, без inline-скриптів і стилів — не додавайте в шаблони `style="…"` чи `<script>` без `src`. Файли з `/media/` отримують `CSP_MEDIA` (`default-src 'none'; style-src 'unsafe-inline'; sandbox`); на продакшені медіа віддає nginx і ставить той самий заголовок. nginx не повинен дублювати CSP для інших відповідей Django.
 
 ## Команди
 
