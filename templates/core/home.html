@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block content %}
 <section class="hero">
   <div class="wrap">
@@ -74,7 +74,7 @@
     <div class="eyebrow">{% translate "Партнери" %}</div>
     <h2>{% translate "Нам довіряють" %}</h2>
     {% if partners_with_logo %}
-    <div class="logos">{% for p in partners_with_logo %}{% if p.url %}<a class="logo-tile" href="{{ p.url }}" target="_blank" rel="noopener"><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy"><span class="sr"> ({% translate "відкриється в новій вкладці" %})</span></a>{% else %}<div class="logo-tile"><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy"></div>{% endif %}{% endfor %}</div>
+    <div class="logos">{% for p in partners_with_logo %}{% if p.url %}<a class="logo-tile" href="{{ p.url }}" target="_blank" rel="noopener">{% picture p.logo p.name sizes="192px" css="" kind="logo" %}<span class="sr"> ({% translate "відкриється в новій вкладці" %})</span></a>{% else %}<div class="logo-tile">{% picture p.logo p.name sizes="192px" css="" kind="logo" %}</div>{% endif %}{% endfor %}</div>
     {% endif %}
     {% if partners_text %}
     <div class="chips">{% for p in partners_text %}{% if p.url %}<a class="chip" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}<span class="sr"> ({% translate "відкриється в новій вкладці" %})</span></a>{% else %}<span class="chip">{{ p.name }}</span>{% endif %}{% endfor %}</div>
@@ -107,7 +107,7 @@
     </div>
     {% if team %}
     <ul class="team">
-      {% for m in team %}<li class="member">{% if m.photo %}<div class="photo has-img"><img class="media" src="{{ m.photo.url }}" alt="" loading="lazy"></div>{% else %}<div class="photo" aria-hidden="true">{% translate "Фото" %}</div>{% endif %}<h3>{{ m.name }}</h3><p>{{ m.position }}</p></li>{% endfor %}
+      {% for m in team %}<li class="member">{% if m.photo %}<div class="photo has-img">{% picture m.photo "" sizes="(max-width:42.5em) 50vw, (max-width:63.75em) 33vw, 260px" %}</div>{% else %}<div class="photo" aria-hidden="true">{% translate "Фото" %}</div>{% endif %}<h3>{{ m.name }}</h3><p>{{ m.position }}</p></li>{% endfor %}
     </ul>
     {% endif %}
   </div>

@@ -5,13 +5,16 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 
-def preview(file, height=56):
+def preview(file, height=56, widths=None):
+    from .images import PHOTO_WIDTHS, smallest_url
+
     if not file:
         return "—"
+    url = smallest_url(file, widths or PHOTO_WIDTHS)
     return format_html(
         '<img src="{}" alt="" style="height:{}px;width:auto;max-width:160px;object-fit:contain;'
         'border-radius:4px;background:#e8ecf0">',
-        file.url,
+        url,
         height,
     )
 

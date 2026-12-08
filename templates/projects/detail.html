@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block title %}{{ project.title }} — Укратомприлад{% endblock %}
 {% block description %}{{ project.summary }}{% endblock %}
 {% block content %}
@@ -14,7 +14,7 @@
   {% if images %}
   <div class="carousel" role="region" aria-roledescription="{% translate "карусель" %}" aria-label="{% translate "Фотографії проєкту" %}">
     <div class="car-track" tabindex="0">
-      {% for img in images %}<figure class="car-slide" role="group" aria-roledescription="{% translate "слайд" %}" aria-label="{{ forloop.counter }} / {{ images|length }}"><img class="media" src="{{ img.image.url }}" alt="{{ img.caption }}"{% if not forloop.first %} loading="lazy"{% endif %}><figcaption>{{ img.caption }}</figcaption></figure>{% endfor %}
+      {% for img in images %}<figure class="car-slide" role="group" aria-roledescription="{% translate "слайд" %}" aria-label="{{ forloop.counter }} / {{ images|length }}">{% picture img.image img.caption sizes="(max-width:70em) 100vw, 1072px" eager=forloop.first %}<figcaption>{{ img.caption }}</figcaption></figure>{% endfor %}
     </div>
     {% if images|length > 1 %}
     <button type="button" class="car-btn prev" aria-label="{% translate "Попереднє фото" %}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -23,7 +23,7 @@
     {% endif %}
   </div>
   {% elif project.cover %}
-  <div class="photo cover has-img"><img class="media" src="{{ project.cover.url }}" alt="{{ project.cover_alt }}"></div>
+  <div class="photo cover has-img">{% picture project.cover project.cover_alt sizes="(max-width:70em) 100vw, 1072px" eager=True %}</div>
   {% endif %}
   <div class="prose narrow{% if not has_media %} first{% endif %}">{{ project.body|safe }}</div>
   <div class="narrow"><a class="back" href="{% url 'projects:list' %}">{% translate "← Усі проєкти" %}</a></div>

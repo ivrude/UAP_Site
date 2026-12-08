@@ -3,6 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
 from apps.core.admin_utils import file_link, preview
+from apps.core.images import LOGO_WIDTHS
 
 from .models import Certificate, Partner
 
@@ -19,11 +20,11 @@ class PartnerAdmin(TranslationAdmin):
 
     @admin.display(description=_("логотип"))
     def thumb(self, obj):
-        return preview(obj.logo, 32)
+        return preview(obj.logo, 32, LOGO_WIDTHS)
 
     @admin.display(description=_("прев'ю"))
     def logo_preview(self, obj):
-        return preview(obj.logo, 96)
+        return preview(obj.logo, 96, LOGO_WIDTHS)
 
 
 @admin.register(Certificate)
