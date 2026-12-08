@@ -17,6 +17,8 @@ Django-сайт-візитівка (UA/EN) з адмінкою для співр
 | Pillow | 13.0.0 | зображення |
 | django-tasks | 0.12.0 | бекпорт `django.tasks` з Django 6.0 (фонові задачі) |
 | django-tasks-db | 0.13.0 | черга задач у PostgreSQL + `db_worker` |
+| GSAP + ScrollTrigger | 3.12.7 | анімації (локально в `static/vendor/`, стандартна безкоштовна ліцензія GSAP) |
+| Lenis | 1.1.20 | плавний скрол (MIT, `static/vendor/`) |
 
 ## Запуск локально
 
