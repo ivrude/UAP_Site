@@ -61,3 +61,19 @@ def healthz(request):
         logger.exception("Healthcheck: database unavailable")
         return HttpResponse("db unavailable", status=503, content_type="text/plain")
     return HttpResponse("ok", content_type="text/plain")
+
+
+def robots_txt(request):
+    """Indexing is closed until DJANGO_SEO_INDEX=1 (staging and pre-launch stay out of search engines)."""
+    from django.conf import settings
+    from django.urls import reverse
+
+    from .seo import absolute
+
+    if not settings.SEO_INDEX:
+        lines = ["User-agent: *", "Disallow: /"]
+    else:
+        lines = ["User-agent: *", "Disallow: /admin/", "Disallow: /ckeditor5/"]
+        lines += [f"Disallow: /{code}/contact/" for code, _name in settings.LANGUAGES]
+        lines += ["", f"Sitemap: {absolute(request, reverse('sitemap'))}"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
