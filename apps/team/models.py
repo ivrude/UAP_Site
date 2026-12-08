@@ -1,10 +1,14 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.images import PHOTO_WIDTHS
+from apps.core.mixins import ManagedFilesMixin
 from apps.core.validators import UploadTo, image_validators
 
 
-class TeamMember(models.Model):
+class TeamMember(ManagedFilesMixin, models.Model):
+    image_fields = {"photo": PHOTO_WIDTHS}
+
     name = models.CharField(_("імʼя та прізвище"), max_length=150)
     position = models.CharField(_("посада"), max_length=200)
     photo = models.ImageField(_("фото"), upload_to=UploadTo("team"), blank=True, validators=image_validators)

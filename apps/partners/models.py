@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.images import LOGO_WIDTHS
+from apps.core.mixins import ManagedFilesMixin
 from apps.core.validators import UploadTo, logo_validators, pdf_validators
 
 
@@ -9,7 +11,9 @@ class PartnerQuerySet(models.QuerySet):
         return self.filter(active=True)
 
 
-class Partner(models.Model):
+class Partner(ManagedFilesMixin, models.Model):
+    image_fields = {"logo": LOGO_WIDTHS}
+
     name = models.CharField(_("назва"), max_length=200)
     logo = models.FileField(_("логотип"), upload_to=UploadTo("partners"), blank=True, validators=logo_validators,
                             help_text=_("SVG або PNG/JPG/WebP до 2 МБ. Без логотипа партнер показується текстом."))
@@ -30,7 +34,9 @@ class Partner(models.Model):
         return self.name
 
 
-class Certificate(models.Model):
+class Certificate(ManagedFilesMixin, models.Model):
+    file_fields = ("file",)
+
     name = models.CharField(_("назва"), max_length=120, help_text=_("Напр. ISO 9001:2015"))
     sub_name = models.CharField(_("підпис"), max_length=200, blank=True,
                                 help_text=_("Напр. «Система управління якістю»."))

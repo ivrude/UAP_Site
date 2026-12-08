@@ -3,7 +3,8 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
 
-from apps.core.mixins import AutoSlugModel, PublishedQuerySet, TimeStampedModel
+from apps.core.images import PHOTO_WIDTHS
+from apps.core.mixins import AutoSlugModel, ManagedFilesMixin, PublishedQuerySet, TimeStampedModel
 from apps.core.validators import UploadTo, image_validators
 
 
@@ -22,7 +23,9 @@ class Category(AutoSlugModel):
         return self.name
 
 
-class Project(AutoSlugModel, TimeStampedModel):
+class Project(ManagedFilesMixin, AutoSlugModel, TimeStampedModel):
+    image_fields = {"cover": PHOTO_WIDTHS}
+
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="projects",
                                  verbose_name=_("категорія"))
     title = models.CharField(_("назва"), max_length=200)
@@ -52,7 +55,9 @@ class Project(AutoSlugModel, TimeStampedModel):
             raise ValidationError({"cover_alt_uk": _("Додайте опис обкладинки.")})
 
 
-class ProjectImage(models.Model):
+class ProjectImage(ManagedFilesMixin, models.Model):
+    image_fields = {"image": PHOTO_WIDTHS}
+
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="images",
                                 verbose_name=_("проєкт"))
     image = models.ImageField(_("фото"), upload_to=UploadTo("projects/gallery"), validators=image_validators)

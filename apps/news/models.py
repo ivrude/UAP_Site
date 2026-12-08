@@ -4,11 +4,14 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
 
-from apps.core.mixins import AutoSlugModel, PublishedQuerySet, TimeStampedModel
+from apps.core.images import PHOTO_WIDTHS
+from apps.core.mixins import AutoSlugModel, ManagedFilesMixin, PublishedQuerySet, TimeStampedModel
 from apps.core.validators import UploadTo, image_validators
 
 
-class NewsPost(AutoSlugModel, TimeStampedModel):
+class NewsPost(ManagedFilesMixin, AutoSlugModel, TimeStampedModel):
+    image_fields = {"cover": PHOTO_WIDTHS}
+
     title = models.CharField(_("заголовок"), max_length=200)
     summary = models.TextField(_("анонс"), max_length=400)
     body = CKEditor5Field(_("текст"), config_name="default")
