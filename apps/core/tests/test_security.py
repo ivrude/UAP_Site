@@ -185,3 +185,33 @@ class RateLimitStorageTests(TestCase):
             rl.hit("login-user", name, 900)
         # Nothing was culled: with the default limit about a third of the counters would be gone.
         self.assertEqual(sum(rl.count("login-user", name) for name in names), 400)
+
+
+class IpBucketTests(TestCase):
+    def test_buckets(self):
+        from apps.core.ratelimit import ip_bucket
+
+        self.assertEqual(ip_bucket("203.0.113.7"), "203.0.113.7")
+        self.assertEqual(ip_bucket("2001:db8:1:2:aaaa::1"), "2001:db8:1:2::/64")
+        self.assertEqual(ip_bucket("2001:db8:1:2:ffff:1:2:3"), "2001:db8:1:2::/64")
+        self.assertNotEqual(ip_bucket("2001:db8:1:3::1"), "2001:db8:1:2::/64")
+        self.assertEqual(ip_bucket("::ffff:203.0.113.7"), "203.0.113.7")
+        self.assertEqual(ip_bucket(""), "")
+
+    @override_settings(ADMIN_LOGIN_LIMIT=3, TRUSTED_PROXY_COUNT=0)
+    def test_admin_login_ipv6_rotation_within_64_is_limited(self):
+        cache.clear()
+        for i in range(3):
+            self.client.post("/admin/login/", {"username": f"u{i}", "password": "x"},
+                             REMOTE_ADDR=f"2001:db8:1:2::{i + 1}")
+        r = self.client.post("/admin/login/", {"username": "other", "password": "x"},
+                             REMOTE_ADDR="2001:db8:1:2:ffff::9")
+        self.assertContains(r, "Забагато невдалих")
+
+    @override_settings(CONTACT_RATE_LIMIT=5, CONTACT_INVALID_LIMIT=2, TRUSTED_PROXY_COUNT=0)
+    def test_contact_ipv6_rotation_within_64_is_limited(self):
+        cache.clear()
+        for i in range(2):
+            self.client.post("/uk/contact/", {"name": "x"}, REMOTE_ADDR=f"2001:db8:9:9::{i + 1}")
+        r = self.client.post("/uk/contact/", {"name": "x"}, REMOTE_ADDR="2001:db8:9:9::77")
+        self.assertEqual(r.status_code, 429)

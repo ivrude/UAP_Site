@@ -20,9 +20,10 @@ class ThrottledAdminAuthenticationForm(AdminAuthenticationForm):
 
     def clean(self):
         ip = rl.client_ip(self.request) if self.request else ""
+        bucket = rl.ip_bucket(ip)
         username = (self.cleaned_data.get("username") or "").strip().lower()
         limit, window = settings.ADMIN_LOGIN_LIMIT, settings.ADMIN_LOGIN_WINDOW
-        if rl.is_limited("login-ip", ip, limit) or (username and rl.is_limited("login-user", username, limit)):
+        if rl.is_limited("login-ip", bucket, limit) or (username and rl.is_limited("login-user", username, limit)):
             logger.warning("Admin login throttled (ip=%s)", ip)
             raise ValidationError(self.error_messages["throttled"], code="throttled",
                                   params={"minutes": max(1, window // 60)})
@@ -30,7 +31,7 @@ class ThrottledAdminAuthenticationForm(AdminAuthenticationForm):
             cleaned = super().clean()
         except ValidationError as e:
             if e.code == "invalid_login":  # wrong password; "inactive"/not staff don't count
-                rl.hit("login-ip", ip, window)
+                rl.hit("login-ip", bucket, window)
                 if username:
                     rl.hit("login-user", username, window)
             raise

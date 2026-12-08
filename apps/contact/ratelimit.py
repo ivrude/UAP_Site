@@ -10,13 +10,14 @@ INVALID_SCOPE = "contact-invalid"
 
 
 def is_limited(ip):
-    return (rl.is_limited(SCOPE, ip, settings.CONTACT_RATE_LIMIT)
-            or rl.is_limited(INVALID_SCOPE, ip, settings.CONTACT_INVALID_LIMIT))
+    bucket = rl.ip_bucket(ip)
+    return (rl.is_limited(SCOPE, bucket, settings.CONTACT_RATE_LIMIT)
+            or rl.is_limited(INVALID_SCOPE, bucket, settings.CONTACT_INVALID_LIMIT))
 
 
 def hit(ip):
-    rl.hit(SCOPE, ip, settings.CONTACT_RATE_WINDOW)
+    rl.hit(SCOPE, rl.ip_bucket(ip), settings.CONTACT_RATE_WINDOW)
 
 
 def hit_invalid(ip):
-    rl.hit(INVALID_SCOPE, ip, settings.CONTACT_RATE_WINDOW)
+    rl.hit(INVALID_SCOPE, rl.ip_bucket(ip), settings.CONTACT_RATE_WINDOW)

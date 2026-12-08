@@ -1,6 +1,7 @@
 """Fixed-window counters per key (client IP, login…), stored in the shared (database) cache,
 so every gunicorn worker sees the same numbers."""
 import hashlib
+import ipaddress
 
 from django.conf import settings
 from django.core.cache import cache
@@ -14,6 +15,20 @@ def client_ip(request):
         if len(chain) >= proxies:
             return chain[-proxies]
     return request.META.get("REMOTE_ADDR", "")
+
+
+def ip_bucket(ip):
+    """What a per-IP limit counts: the IPv4 address, or the /64 network for IPv6 (one subscriber usually gets
+    a whole /64 and could otherwise rotate addresses within it)."""
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip
+    if addr.version == 6:
+        if addr.ipv4_mapped:
+            return str(addr.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{addr}/64", strict=False))
+    return str(addr)
 
 
 def _key(scope, ident):
