@@ -15,6 +15,8 @@ Django-сайт-візитівка (UA/EN) з адмінкою для співр
 | django-modeltranslation | 0.20.6 | поля UA/EN, EN → fallback на UA |
 | django-ckeditor-5 | 0.2.20 | rich text в адмінці |
 | Pillow | 13.0.0 | зображення |
+| django-tasks | 0.12.0 | бекпорт `django.tasks` з Django 6.0 (фонові задачі) |
+| django-tasks-db | 0.13.0 | черга задач у PostgreSQL + `db_worker` |
 
 ## Запуск локально
 
@@ -31,6 +33,23 @@ docker compose up --build
 
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+## Сервіси
+
+| Сервіс | Що робить |
+|---|---|
+| `db` | PostgreSQL 18 |
+| `web` | gunicorn (Django), застосовує міграції під час старту |
+| `worker` | `manage.py db_worker`: виконує фонові задачі (листи з контактної форми) |
+
+Контактна форма зберігає звернення й ставить лист у чергу; відвідувач не чекає SMTP.
+Якщо пошта недоступна, задача отримує статус FAILED (адмінка → Django Tasks DB), звернення лишається в адмінці.
+
+```bash
+docker compose logs -f worker                                        # логи відправки листів
+docker compose exec worker python manage.py check_task_queue         # чи обробляється черга
+docker compose exec worker python manage.py prune_db_task_results --help   # очищення старих записів задач
 ```
 
 ## Команди
