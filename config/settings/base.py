@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "django_ckeditor_5",
     "django_tasks",
     "django_tasks_db",
@@ -181,3 +182,8 @@ TRUSTED_PROXY_COUNT = env_int("DJANGO_TRUSTED_PROXY_COUNT", 0)
 TASKS = {
     "default": {"BACKEND": env_str("TASKS_BACKEND", "django_tasks_db.DatabaseBackend")},
 }
+
+# SEO: public base URL for canonical/Open Graph/sitemap (empty → taken from the request);
+# indexing stays off (robots.txt "Disallow: /" + meta noindex) until DJANGO_SEO_INDEX=1 in production.
+SITE_URL = env_str("DJANGO_SITE_URL", "").rstrip("/")
+SEO_INDEX = env_bool("DJANGO_SEO_INDEX", False)
