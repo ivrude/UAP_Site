@@ -2,6 +2,7 @@
 {% load i18n site_tags %}
 {% block content %}
 <section class="hero">
+  <canvas class="chamber" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow">{% translate "З 2003 року · Київ, Україна" %}</div>
@@ -22,6 +23,10 @@
   </div>
 </div>
 {% endif %}{% endwith %}
+
+<div class="band" aria-hidden="true"><div class="band-track">
+<span>{% translate "Радіаційний контроль" %}</span><i></i><span>{% translate "Теплоенергетика" %}</span><i></i><span>{% translate "Атомна енергетика" %}</span><i></i><span>{% translate "Поводження з РАВ" %}</span><i></i><span>{% translate "Вимірювальна лабораторія" %}</span><i></i>
+</div></div>
 
 <section id="about">
   <div class="wrap">
