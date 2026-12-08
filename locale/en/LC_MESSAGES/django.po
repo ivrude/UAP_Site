@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:29+0200\n"
+"POT-Creation-Date: 2026-12-08 17:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +16,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "статус"
+msgstr ""
+
+msgid "Нові"
+msgstr ""
+
+msgid "Опрацьовані"
+msgstr ""
+
+msgid "Усі"
+msgstr "All"
+
 msgid "повідомлення"
 msgstr ""
 
@@ -32,11 +44,26 @@ msgstr ""
 msgid "Ім’я"
 msgstr "Name"
 
+msgid "Повідомлення"
+msgstr "Message"
+
+msgid "Потрібна згода на обробку персональних даних."
+msgstr "Consent to the processing of personal data is required."
+
+msgid "Не заповнюйте це поле"
+msgstr "Leave this field empty"
+
 msgid "Тип запиту"
 msgstr "Request type"
 
-msgid "Повідомлення"
-msgstr "Message"
+msgid "Заповніть це поле."
+msgstr "Please fill in this field."
+
+msgid "Вкажіть коректну адресу e-mail."
+msgstr "Please enter a valid email address."
+
+msgid "Сторінка була відкрита задовго. Будь ласка, надішліть форму ще раз."
+msgstr "The page has been open for too long. Please submit the form again."
 
 msgid "Тендер"
 msgstr "Tender"
@@ -70,6 +97,12 @@ msgstr ""
 
 msgid "звернення"
 msgstr ""
+
+msgid "Забагато звернень за короткий час. Спробуйте, будь ласка, трохи пізніше."
+msgstr "Too many requests in a short time. Please try again a little later."
+
+msgid "Дякуємо! Ваше звернення отримано, ми відповімо найближчим часом."
+msgstr "Thank you! We have received your request and will reply soon."
 
 msgid "Контакти"
 msgstr "Contacts"
@@ -522,15 +555,21 @@ msgstr "Address"
 msgid "Телефон"
 msgstr "Phone"
 
+msgid "Перевірте, будь ласка, форму:"
+msgstr "Please check the form:"
+
+msgid "Згода"
+msgstr "Consent"
+
+msgid "Поля, позначені *, обов’язкові."
+msgstr "Fields marked * are required."
+
 #, python-format
 msgid "Я погоджуюсь на обробку персональних даних. <a href=\"%(privacy_url)s\">Політика конфіденційності</a>"
 msgstr "I agree to the processing of personal data. <a href=\"%(privacy_url)s\">Privacy policy</a>"
 
 msgid "Надіслати запит"
 msgstr "Send request"
-
-msgid "Демо-форма — відправку буде підключено на етапі розробки."
-msgstr "Demo form — backend to be connected during development."
 
 msgid "Навігація"
 msgstr "Breadcrumb"
@@ -607,9 +646,6 @@ msgstr "Delivered projects in radiation safety and heat energy."
 
 msgid "Категорії"
 msgstr "Categories"
-
-msgid "Усі"
-msgstr "All"
 
 msgid "Проєктів поки немає."
 msgstr "No projects yet."
