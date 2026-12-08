@@ -174,6 +174,7 @@ CACHES = {
 # Contact form anti-spam
 CONTACT_RATE_LIMIT = env_int("CONTACT_RATE_LIMIT", 5)            # submissions per window per IP
 CONTACT_RATE_WINDOW = env_int("CONTACT_RATE_WINDOW", 600)        # seconds
+CONTACT_INVALID_LIMIT = env_int("CONTACT_INVALID_LIMIT", 30)     # rejected (invalid) submissions per window per IP
 CONTACT_MIN_FILL_SECONDS = env_int("CONTACT_MIN_FILL_SECONDS", 3)
 # Admin login brute-force protection: failed attempts per IP and per username within the window.
 ADMIN_LOGIN_LIMIT = env_int("ADMIN_LOGIN_LIMIT", 5)

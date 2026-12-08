@@ -35,6 +35,7 @@ def submit(request):
         return render(request, "core/home.html", ctx, status=429)
 
     if not form.is_valid():
+        ratelimit.hit_invalid(ip)
         return render(request, "core/home.html", home_context(request, form), status=400)
 
     ratelimit.hit(ip)

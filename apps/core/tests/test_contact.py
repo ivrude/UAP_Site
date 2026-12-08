@@ -132,6 +132,21 @@ class ContactFormTests(TestCase):
         self.assertEqual(Message.objects.count(), 2)
         self.assertEqual(self.post(ip="10.0.0.2").status_code, 302)  # another IP is fine
 
+    @override_settings(CONTACT_RATE_LIMIT=5, CONTACT_INVALID_LIMIT=3)
+    def test_invalid_submissions_limited_separately(self):
+        for _ in range(3):
+            self.assertEqual(self.post(text="").status_code, 400)
+        r = self.post()  # even a valid one is refused now
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(Message.objects.count(), 0)
+        self.assertEqual(self.post(ip="10.0.0.2").status_code, 302)
+
+    @override_settings(CONTACT_RATE_LIMIT=5, CONTACT_INVALID_LIMIT=3)
+    def test_a_few_mistakes_do_not_block(self):
+        self.assertEqual(self.post(text="").status_code, 400)
+        self.assertEqual(self.post(email="bad").status_code, 400)
+        self.assertEqual(self.post().status_code, 302)
+
     # --- email robustness -------------------------------------------------
     def test_smtp_failure_keeps_message(self):
         with mock.patch("django.core.mail.EmailMessage.send", side_effect=smtplib.SMTPException("down")),                 self.assertLogs("apps.contact.tasks", level="ERROR") as logs:
