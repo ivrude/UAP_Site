@@ -15,6 +15,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     DJANGO_SETTINGS_MODULE=config.settings.prod
 
+# gettext: compilemessages at build time, makemessages in dev
+RUN apt-get update && apt-get install -y --no-install-recommends gettext \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system app && useradd --system --gid app --home-dir /app app
 
 COPY --from=build /wheels /wheels
@@ -23,8 +27,9 @@ RUN pip install --no-index --find-links=/wheels /wheels/* && rm -rf /wheels
 WORKDIR /app
 COPY --chown=app:app . .
 
-# Static files are collected at build time (a throwaway key is enough for this step).
-RUN DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
+# Translations are compiled and static files collected at build time (a throwaway key is enough).
+RUN DJANGO_SECRET_KEY=build-only python manage.py compilemessages --locale en \
+    && DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
     && mkdir -p /app/media && chown -R app:app /app/media /app/staticfiles \
     && chmod +x docker/entrypoint.sh
 

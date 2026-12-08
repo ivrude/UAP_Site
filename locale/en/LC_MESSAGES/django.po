@@ -1,0 +1,639 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:29+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "повідомлення"
+msgstr ""
+
+msgid "Позначити як опрацьовані"
+msgstr ""
+
+msgid "Позначити як неопрацьовані"
+msgstr ""
+
+msgid "Звернення"
+msgstr ""
+
+msgid "Ім’я"
+msgstr "Name"
+
+msgid "Тип запиту"
+msgstr "Request type"
+
+msgid "Повідомлення"
+msgstr "Message"
+
+msgid "Тендер"
+msgstr "Tender"
+
+msgid "Обладнання та послуги"
+msgstr "Equipment and services"
+
+msgid "Партнерство"
+msgstr "Partnership"
+
+msgid "Вакансія"
+msgstr "Vacancy"
+
+msgid "імʼя"
+msgstr ""
+
+msgid "email"
+msgstr ""
+
+msgid "тип звернення"
+msgstr ""
+
+msgid "згода на обробку даних"
+msgstr ""
+
+msgid "отримано"
+msgstr ""
+
+msgid "опрацьовано"
+msgstr ""
+
+msgid "звернення"
+msgstr ""
+
+msgid "Контакти"
+msgstr "Contacts"
+
+msgid "Соцмережі"
+msgstr ""
+
+msgid "Підвал"
+msgstr ""
+
+msgid "Політика конфіденційності"
+msgstr "Privacy policy"
+
+msgid "Відкрити"
+msgstr ""
+
+msgid "Укратомприлад — адміністрування"
+msgstr ""
+
+msgid "Укратомприлад"
+msgstr ""
+
+msgid "Керування сайтом"
+msgstr ""
+
+msgid "Налаштування"
+msgstr ""
+
+msgid "створено"
+msgstr ""
+
+msgid "змінено"
+msgstr ""
+
+msgid "slug (адреса)"
+msgstr ""
+
+msgid "Латиницею. Залиште порожнім — згенерується з української назви."
+msgstr ""
+
+msgid "телефон основний"
+msgstr ""
+
+msgid "У міжнародному форматі, напр. +380 44 000 00 00"
+msgstr ""
+
+msgid "телефон додатковий"
+msgstr ""
+
+msgid "email для звʼязку"
+msgstr ""
+
+msgid "адреса"
+msgstr ""
+
+msgid "Facebook"
+msgstr ""
+
+msgid "LinkedIn"
+msgstr ""
+
+msgid "YouTube"
+msgstr ""
+
+msgid "текст у підвалі"
+msgstr ""
+
+msgid "політика конфіденційності"
+msgstr ""
+
+msgid "налаштування сайту"
+msgstr ""
+
+msgid "Налаштування сайту"
+msgstr ""
+
+msgid "значення"
+msgstr ""
+
+msgid "Напр. 2003, 40+"
+msgstr ""
+
+msgid "підпис"
+msgstr ""
+
+msgid "порядок"
+msgstr ""
+
+msgid "факт"
+msgstr ""
+
+msgid "факти (цифри на головній)"
+msgstr ""
+
+#, python-format
+msgid "Файл завеликий: максимум %(max)s МБ."
+msgstr ""
+
+msgid "Обкладинка"
+msgstr ""
+
+msgid "Публікація"
+msgstr ""
+
+msgid "фото"
+msgstr ""
+
+msgid "прев'ю"
+msgstr ""
+
+msgid "Новини"
+msgstr "News"
+
+msgid "заголовок"
+msgstr ""
+
+msgid "анонс"
+msgstr ""
+
+msgid "текст"
+msgstr ""
+
+msgid "обкладинка"
+msgstr ""
+
+msgid "опис обкладинки (alt)"
+msgstr ""
+
+msgid "дата"
+msgstr ""
+
+msgid "опубліковано"
+msgstr ""
+
+msgid "новина"
+msgstr ""
+
+msgid "новини"
+msgstr ""
+
+msgid "Додайте опис обкладинки."
+msgstr ""
+
+msgid "логотип"
+msgstr ""
+
+msgid "файл"
+msgstr ""
+
+msgid "Партнери та сертифікати"
+msgstr ""
+
+msgid "назва"
+msgstr ""
+
+msgid "SVG або PNG/JPG/WebP до 2 МБ. Без логотипа партнер показується текстом."
+msgstr ""
+
+msgid "сайт"
+msgstr ""
+
+msgid "група"
+msgstr ""
+
+msgid "Напр. «Виробники», «Наукові організації»."
+msgstr ""
+
+msgid "показувати"
+msgstr ""
+
+msgid "партнер"
+msgstr ""
+
+msgid "партнери"
+msgstr ""
+
+msgid "Напр. ISO 9001:2015"
+msgstr ""
+
+msgid "Напр. «Система управління якістю»."
+msgstr ""
+
+msgid "файл PDF"
+msgstr ""
+
+msgid "Лише PDF, до 10 МБ."
+msgstr ""
+
+msgid "сертифікат"
+msgstr ""
+
+msgid "сертифікати"
+msgstr ""
+
+msgid "проєктів"
+msgstr ""
+
+msgid "Проєкти"
+msgstr "Projects"
+
+msgid "категорія"
+msgstr ""
+
+msgid "категорії"
+msgstr ""
+
+msgid "1–2 речення для картки проєкту."
+msgstr ""
+
+msgid "повний опис"
+msgstr ""
+
+msgid "Що зображено на фото — для незрячих користувачів."
+msgstr ""
+
+msgid "на головній"
+msgstr ""
+
+msgid "На головній показуються 3–4 проєкти."
+msgstr ""
+
+msgid "проєкт"
+msgstr ""
+
+msgid "проєкти"
+msgstr ""
+
+msgid "підпис / опис фото"
+msgstr ""
+
+msgid "Використовується і як alt-текст."
+msgstr ""
+
+msgid "фото проєкту"
+msgstr ""
+
+msgid "фото проєкту (карусель)"
+msgstr ""
+
+msgid "Команда"
+msgstr "Team"
+
+msgid "імʼя та прізвище"
+msgstr ""
+
+msgid "посада"
+msgstr ""
+
+msgid "член команди"
+msgstr ""
+
+msgid "команда"
+msgstr ""
+
+msgid "Вакансії"
+msgstr "Vacancies"
+
+msgid "назва посади"
+msgstr ""
+
+msgid "опис"
+msgstr ""
+
+msgid "активна"
+msgstr ""
+
+msgid "Лише активні вакансії показуються на сайті."
+msgstr ""
+
+msgid "вакансія"
+msgstr ""
+
+msgid "вакансії"
+msgstr ""
+
+msgid "Українська"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Сторінку не знайдено"
+msgstr "Page not found"
+
+msgid "Можливо, адресу введено з помилкою або сторінку було видалено."
+msgstr "The address may be mistyped or the page may have been removed."
+
+msgid "На головну"
+msgstr "Go to home page"
+
+msgid "Помилка сервера"
+msgstr "Server error"
+
+msgid "Щось пішло не так"
+msgstr "Something went wrong"
+
+msgid "На сервері сталася помилка. Спробуйте оновити сторінку трохи пізніше."
+msgstr "A server error occurred. Please try reloading the page a little later."
+
+msgid "Корпорація «Українські атомні прилади та системи»"
+msgstr ""
+
+msgid "Проєктуємо, виготовляємо та супроводжуємо системи радіаційного контролю, об’єкти атомної та теплової енергетики — від Чорнобильської зони відчуження до міст України."
+msgstr "We design, build and maintain radiation monitoring systems, nuclear and heat-energy facilities — from the Chornobyl Exclusion Zone to Ukrainian cities."
+
+msgid "Перейти до змісту"
+msgstr "Skip to content"
+
+msgid "З 2003 року · Київ, Україна"
+msgstr "Since 2003 · Kyiv, Ukraine"
+
+msgid "Радіаційна безпека для людей і навколишнього середовища. Інновації в теплоенергетиці."
+msgstr "Radiation safety for people and the environment. Innovation in heat energy."
+
+msgid "Зв’язатися з нами"
+msgstr "Contact us"
+
+msgid "Наші напрямки"
+msgstr "Our activities"
+
+msgid "Про нас"
+msgstr "About us"
+
+msgid "Місія — захист людей і довкілля від шкідливого впливу радіації"
+msgstr "A mission to protect people and nature from radiation"
+
+msgid "Повний цикл робіт: від проєктування до виготовлення, монтажу, пуско-налагодження та сервісу. Власна наукова й виробнича база, сертифікована вимірювальна лабораторія радіаційно-екологічного контролю."
+msgstr "Our full-cycle approach covers design, manufacturing, installation, commissioning and service. We have our own research and production base and a certified radiation and environmental measurement laboratory."
+
+msgid "Фото: команда на об’єкті"
+msgstr "Photo: team at a site"
+
+msgid "Досвід з 2003 року"
+msgstr "Experience since 2003"
+
+msgid "Команда з досвідом у ядерному приладобудуванні та експлуатації АЕС."
+msgstr "A team with a background in nuclear instrumentation and NPP operation."
+
+msgid "Міжнародна співпраця"
+msgstr "International cooperation"
+
+msgid "Проєкти з ЄК, МАГАТЕ, ЄБРР, НЕФКО, Світовим банком, GIZ — зокрема в умовах воєнного стану."
+msgstr "Projects with the EC, IAEA, EBRD, NEFCO, World Bank, GIZ — including wartime."
+
+msgid "Власні розробки"
+msgstr "Own innovative developments"
+
+msgid "Обладнання, програмне забезпечення та SCADA-системи власної розробки."
+msgstr "Hardware, software and SCADA systems developed in-house."
+
+msgid "Напрямки діяльності"
+msgstr "Activities"
+
+msgid "Чим ми займаємося"
+msgstr "What we do"
+
+msgid "Чорнобильська зона відчуження"
+msgstr "Chornobyl Exclusion Zone"
+
+msgid "Системи моніторингу та роботи на об’єктах «Вектор», ЧАЕС та інших."
+msgstr "Monitoring systems and works at Vektor, ChNPP and other zone facilities."
+
+msgid "Дізнатися більше →"
+msgstr "Learn more →"
+
+msgid "Радіаційний контроль"
+msgstr "Radiation control"
+
+msgid "Моніторинг, виявлення радіоактивних і ядерних матеріалів, раннє попередження."
+msgstr "Monitoring, detection of radioactive and nuclear materials, early warning."
+
+msgid "Теплоенергетика"
+msgstr "Heat energy"
+
+msgid "Проєктування, модернізація та будівництво котелень; постачання генераторних установок."
+msgstr "Design, modernisation and construction of boiler houses; generator supply."
+
+msgid "Атомна енергетика"
+msgstr "Nuclear energy"
+
+msgid "Підприємства ядерного паливного циклу, тренажери, стенди, АСУ ТП."
+msgstr "Nuclear fuel cycle enterprises, training and test equipment, I&C systems."
+
+msgid "Поводження з РАВ"
+msgstr "Waste management"
+
+msgid "Пакування, тимчасове зберігання й транспортування відходів та відпрацьованих джерел."
+msgstr "Packaging, temporary storage and transport of waste and spent sources."
+
+msgid "Вимірювальна лабораторія"
+msgstr "Measurement laboratory"
+
+msgid "Атестована лабораторія радіаційно-екологічного контролю."
+msgstr "Accredited laboratory for radiation and environmental control."
+
+msgid "Обрані проєкти"
+msgstr "Selected projects"
+
+msgid "Усі проєкти →"
+msgstr "All projects →"
+
+msgid "Партнери"
+msgstr "Partners"
+
+msgid "Нам довіряють"
+msgstr "Trusted by industry leaders"
+
+msgid "відкриється в новій вкладці"
+msgstr "opens in a new tab"
+
+msgid "Сертифікати"
+msgstr "Certificates"
+
+msgid "Наші сертифікати"
+msgstr "Our certificates"
+
+msgid "Системи менеджменту, сертифіковані за міжнародними стандартами ISO."
+msgstr "Management systems certified to international ISO standards."
+
+msgid "Завантажити PDF"
+msgstr "Download PDF"
+
+msgid "Фото: команда"
+msgstr "Photo: team"
+
+msgid "Інженери з понад 20-річним досвідом"
+msgstr "Engineers with 20+ years of experience"
+
+msgid "Фахівці з приладобудування, програмного забезпечення, теплоенергетики та управління проєктами."
+msgstr "Specialists in instrumentation, software, heat energy and project management."
+
+msgid "Фото"
+msgstr "Photo"
+
+msgid "Як ми обробляємо дані, які ви залишаєте у формі зв’язку."
+msgstr "How we process the data you leave in the contact form."
+
+msgid "Текст політики конфіденційності буде додано найближчим часом."
+msgstr "The privacy policy text will be added soon."
+
+msgid "Обговоримо ваш проєкт"
+msgstr "Let’s discuss your project"
+
+msgid "Тендери, постачання обладнання та послуг, партнерство, вакансії — надішліть запит."
+msgstr "Tenders, equipment and services, partnership, vacancies — send us a request."
+
+msgid "Адреса"
+msgstr "Address"
+
+msgid "Телефон"
+msgstr "Phone"
+
+#, python-format
+msgid "Я погоджуюсь на обробку персональних даних. <a href=\"%(privacy_url)s\">Політика конфіденційності</a>"
+msgstr "I agree to the processing of personal data. <a href=\"%(privacy_url)s\">Privacy policy</a>"
+
+msgid "Надіслати запит"
+msgstr "Send request"
+
+msgid "Демо-форма — відправку буде підключено на етапі розробки."
+msgstr "Demo form — backend to be connected during development."
+
+msgid "Навігація"
+msgstr "Breadcrumb"
+
+msgid "Головна"
+msgstr "Home"
+
+msgid "Корпорація «Укратомприлад»"
+msgstr ""
+
+msgid "Додаткове меню"
+msgstr "Footer menu"
+
+msgid "Укратомприлад — на головну"
+msgstr "Укратомприлад — home page"
+
+msgid "Основне меню"
+msgstr "Main menu"
+
+msgid "Компанія"
+msgstr "Company"
+
+msgid "Меню"
+msgstr "Menu"
+
+msgid "Сторінки"
+msgstr "Pages"
+
+msgid "Назад"
+msgstr "Previous"
+
+msgid "Далі"
+msgstr "Next"
+
+msgid "← Усі новини"
+msgstr "← All news"
+
+msgid "Інші новини"
+msgstr "Other news"
+
+#, python-format
+msgid "сторінка %(n)s"
+msgstr "page %(n)s"
+
+msgid "Новини компанії."
+msgstr "Company news."
+
+msgid "Новин поки немає."
+msgstr "No news yet."
+
+msgid "карусель"
+msgstr "carousel"
+
+msgid "Фотографії проєкту"
+msgstr "Project photos"
+
+msgid "слайд"
+msgstr "slide"
+
+msgid "Попереднє фото"
+msgstr "Previous photo"
+
+msgid "Наступне фото"
+msgstr "Next photo"
+
+msgid "← Усі проєкти"
+msgstr "← All projects"
+
+msgid "Інші проєкти"
+msgstr "Other projects"
+
+msgid "Реалізовані проєкти у сфері радіаційної безпеки та теплоенергетики."
+msgstr "Delivered projects in radiation safety and heat energy."
+
+msgid "Категорії"
+msgstr "Categories"
+
+msgid "Усі"
+msgstr "All"
+
+msgid "Проєктів поки немає."
+msgstr "No projects yet."
+
+msgid "Відгукнутися"
+msgstr "Apply"
+
+msgid "← Усі вакансії"
+msgstr "← All vacancies"
+
+msgid "Приєднуйтесь до команди."
+msgstr "Join our team."
+
+msgid "Детальніше →"
+msgstr "Details →"
+
+msgid "Зараз відкритих вакансій немає."
+msgstr "There are no open vacancies at the moment."
+
+msgid "Не знайшли потрібну вакансію?"
+msgstr "Can’t find the right vacancy?"
+
+msgid "Напишіть нам, і ми розглянемо вашу кандидатуру."
+msgstr "Write to us and we will consider your application."
+
+msgid "Написати нам"
+msgstr "Write to us"
