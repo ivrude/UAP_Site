@@ -1,0 +1,15 @@
+{% autoescape off %}Нове звернення з сайту
+
+Тип: {{ type_label }}
+Ім’я: {{ m.name }}
+E-mail: {{ m.email }}
+Мова сторінки: {{ page_language }}
+Отримано: {{ m.created_at|date:"d.m.Y H:i" }}
+
+Повідомлення:
+{{ m.text }}
+
+---
+Відповісти: кнопка «Відповісти» у поштовому клієнті (адреса відвідувача — у Reply-To).
+Звернення в адмінці: {{ admin_url }}
+{% endautoescape %}

@@ -29,17 +29,20 @@ def contact_initial(request):
     return initial
 
 
-def home(request):
+def home_context(request, form=None):
     partners = list(Partner.objects.active())
-    context = {
+    return {
         "projects": Project.objects.published().filter(on_home=True).select_related("category")[:4],
         "team": TeamMember.objects.all(),
         "partners_with_logo": [p for p in partners if p.logo],
         "partners_text": [p for p in partners if not p.logo],
         "certificates": Certificate.objects.all(),
-        "form": ContactForm(initial=contact_initial(request)),
+        "form": form or ContactForm(initial=contact_initial(request)),
     }
-    return render(request, "core/home.html", context)
+
+
+def home(request):
+    return render(request, "core/home.html", home_context(request))
 
 
 def privacy(request):
