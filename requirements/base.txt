@@ -3,3 +3,6 @@ Django==5.2.20            # latest LTS (supported until 2028-04)
 psycopg[binary]==3.3.10   # PostgreSQL driver
 gunicorn==27.0.1          # WSGI server
 whitenoise==6.12.0        # static files serving
+django-modeltranslation==0.20.6  # UA/EN model fields with fallback
+django-ckeditor-5==0.2.20        # rich text editor in admin
+Pillow==13.0.0                   # image validation, thumbnails
