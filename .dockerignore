@@ -13,5 +13,10 @@ media
 staticfiles
 design
 CLAUDE.md
+DESIGN.md
 README.md
 docker-compose*.yml
+# DB dumps and local databases must never end up in an image
+**/*.dump
+**/*.sql.gz
+**/*.sqlite3
