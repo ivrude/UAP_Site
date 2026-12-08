@@ -71,6 +71,7 @@ docker compose exec web python manage.py rebuild_images   # перегенеру
 - `DJANGO_SEO_INDEX=1` — **лише на продакшені**. Інакше `robots.txt` віддає `Disallow: /`, а сторінки мають `noindex`.
 - `/sitemap.xml` (обидві мови, hreflang), `/robots.txt`; JSON-LD: `Organization` (головна), `BreadcrumbList`, `NewsArticle`.
 - Картинка для соцмереж за замовчуванням: `static/img/og-default.png` (1200×630).
+- Favicon: `static/img/favicon.ico` (16/32/48 px, емблема з `logo.png` на navy-фоні; також віддається за адресою `/favicon.ico`). Перегенерувати разом з `og-default.png`, коли буде SVG-логотип.
 
 ## Безпека
 

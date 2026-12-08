@@ -154,3 +154,12 @@ class SecurityHeadersTests(TestCase):
         csp = r.headers["Content-Security-Policy"]
         self.assertIn("style-src 'self' 'unsafe-inline'", csp)
         self.assertIn("script-src 'self';", csp)
+
+
+class FaviconTests(TestCase):
+    def test_favicon_served_and_linked(self):
+        r = self.client.get("/favicon.ico")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Content-Type"], "image/x-icon")
+        self.assertTrue(b"".join(r).startswith(b"\x00\x00\x01\x00"))  # ICO header
+        self.assertContains(self.client.get("/uk/"), 'rel="icon"')

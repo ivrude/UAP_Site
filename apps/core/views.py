@@ -5,7 +5,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_safe
 
 from apps.contact.forms import ContactForm
 from apps.contact.models import Message
@@ -62,6 +62,18 @@ def healthz(request):
         logger.exception("Healthcheck: database unavailable")
         return HttpResponse("db unavailable", status=503, content_type="text/plain")
     return HttpResponse("ok", content_type="text/plain")
+
+
+@require_safe
+def favicon(request):
+    """/favicon.ico, which browsers request on their own: served from static files (otherwise every visit
+    produced a 404 rendered by Django)."""
+    from django.contrib.staticfiles.storage import staticfiles_storage
+
+    with staticfiles_storage.open("img/favicon.ico") as f:
+        response = HttpResponse(f.read(), content_type="image/x-icon")
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
 
 
 def robots_txt(request):
