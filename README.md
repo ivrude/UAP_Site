@@ -12,6 +12,9 @@ Django-сайт-візитівка (UA/EN) з адмінкою для співр
 | psycopg | 3.3.10 | |
 | gunicorn | 27.0.1 | |
 | whitenoise | 6.12.0 | |
+| django-modeltranslation | 0.20.6 | поля UA/EN, EN → fallback на UA |
+| django-ckeditor-5 | 0.2.20 | rich text в адмінці |
+| Pillow | 13.0.0 | зображення |
 
 ## Запуск локально
 
@@ -44,6 +47,7 @@ docker compose exec web python manage.py makemessages -l en
 
 ## Налаштування
 
+- Щоб локально бачити завантажені фото в адмінці, у `.env` поставте `DJANGO_SERVE_MEDIA=1` (на продакшені медіа віддає nginx).
 - `config/settings/base.py` — спільні, `dev.py` — розробка (DEBUG, лист у консоль), `prod.py` — продакшн (типово в образі).
 - Уся конфігурація — через змінні середовища, див. `.env.example`. Секрети в git не комітяться.
 
@@ -51,7 +55,13 @@ docker compose exec web python manage.py makemessages -l en
 
 ```
 config/          налаштування, urls, wsgi
-apps/core/       головна, healthcheck
+apps/core/       налаштування сайту (SiteSettings, факти), головна, healthcheck, спільні утиліти
+apps/projects/   категорії, проєкти, фото проєктів
+apps/partners/   партнери, сертифікати
+apps/team/       команда
+apps/news/       новини
+apps/vacancies/  вакансії
+apps/contact/    звернення з форми
 templates/       шаблони
 static/          css, js, img, fonts
 docker/          entrypoint.sh
