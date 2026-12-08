@@ -158,3 +158,18 @@ CKEDITOR_5_CONFIGS = {
         "link": {"addTargetToExternalLinks": True},
     },
 }
+
+# Shared cache in PostgreSQL (works across gunicorn workers; used by the contact form rate limit).
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
+
+# Contact form anti-spam
+CONTACT_RATE_LIMIT = env_int("CONTACT_RATE_LIMIT", 5)            # submissions per window per IP
+CONTACT_RATE_WINDOW = env_int("CONTACT_RATE_WINDOW", 600)        # seconds
+CONTACT_MIN_FILL_SECONDS = env_int("CONTACT_MIN_FILL_SECONDS", 3)
+# Number of reverse proxies in front of the app whose X-Forwarded-For can be trusted (0 = use REMOTE_ADDR).
+TRUSTED_PROXY_COUNT = env_int("DJANGO_TRUSTED_PROXY_COUNT", 0)
