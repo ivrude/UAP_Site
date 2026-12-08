@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ vacancy.title }} — {% translate "Вакансії" %} — Укратомприлад{% endblock %}
+{% block description %}{{ vacancy.summary }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  {% url 'vacancies:list' as parent_url %}{% translate "Вакансії" as parent_title %}{% with current=vacancy.title %}{% include "includes/crumbs.html" %}{% endwith %}
+  <div class="eyebrow">{% translate "Вакансія" %}</div>
+  <h1>{{ vacancy.title }}</h1>
+  <p>{{ vacancy.summary }}</p>
+</div></section>
+<section class="listsec"><div class="wrap">
+  <div class="prose narrow first">{{ vacancy.body|safe }}</div>
+  <div class="narrow act-row"><a class="btn" href="{% url 'core:home' %}?vacancy={{ vacancy.slug }}#contacts">{% translate "Відгукнутися" %}</a><a class="back" href="{% url 'vacancies:list' %}">{% translate "← Усі вакансії" %}</a></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load i18n %}
+<section id="contacts" class="contact">
+  <div class="wrap cols">
+    <div>
+      <div class="eyebrow">{% translate "Контакти" %}</div>
+      <h2>{% translate "Обговоримо ваш проєкт" %}</h2>
+      <p>{% translate "Тендери, постачання обладнання та послуг, партнерство, вакансії — надішліть запит." %}</p>
+      {% with s=site_settings %}
+      {% if s.address %}<p><strong>{% translate "Адреса" %}</strong><br><span>{{ s.address|linebreaksbr }}</span></p>{% endif %}
+      {% if s.phone_primary or s.phone_secondary %}<p><strong>{% translate "Телефон" %}</strong>{% if s.phone_primary %}<br><a href="tel:{{ s.phone_primary|cut:' '|cut:'-'|cut:'('|cut:')' }}">{{ s.phone_primary }}</a>{% endif %}{% if s.phone_secondary %}<br><a href="tel:{{ s.phone_secondary|cut:' '|cut:'-'|cut:'('|cut:')' }}">{{ s.phone_secondary }}</a>{% endif %}</p>{% endif %}
+      {% if s.email %}<p><strong>E-mail</strong><br><a href="mailto:{{ s.email }}">{{ s.email }}</a></p>{% endif %}
+      {% endwith %}
+    </div>
+    <form method="post" action="#contacts">
+      {% csrf_token %}
+      <label for="{{ form.name.id_for_label }}"><span>{{ form.name.label }}</span>{{ form.name }}</label>
+      <label for="{{ form.email.id_for_label }}"><span>{{ form.email.label }}</span>{{ form.email }}</label>
+      <label for="{{ form.type.id_for_label }}"><span>{{ form.type.label }}</span>{{ form.type }}</label>
+      <label for="{{ form.text.id_for_label }}"><span>{{ form.text.label }}</span>{{ form.text }}</label>
+      {% url 'core:privacy' as privacy_url %}
+      <label class="check" for="{{ form.consent.id_for_label }}">{{ form.consent }}<span>{% blocktranslate %}Я погоджуюсь на обробку персональних даних. <a href="{{ privacy_url }}">Політика конфіденційності</a>{% endblocktranslate %}</span></label>
+      <button class="btn" type="submit">{% translate "Надіслати запит" %}</button>
+      {# TODO phase 4: submission, validation messages, spam protection #}
+      <p class="note">{% translate "Демо-форма — відправку буде підключено на етапі розробки." %}</p>
+    </form>
+  </div>
+</section>

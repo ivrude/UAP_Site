@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ post.title }} — Укратомприлад{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block content %}
+<section class="pagehead{% if post.cover %} overlap{% endif %}"><div class="wrap">
+  {% url 'news:list' as parent_url %}{% translate "Новини" as parent_title %}{% with current=post.title %}{% include "includes/crumbs.html" %}{% endwith %}
+  <div class="eyebrow"><time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"d.m.Y" }}</time></div>
+  <h1>{{ post.title }}</h1>
+  <p>{{ post.summary }}</p>
+</div></section>
+<section class="detail"><div class="wrap">
+  {% if post.cover %}<div class="photo cover has-img"><img class="media" src="{{ post.cover.url }}" alt="{{ post.cover_alt }}"></div>{% endif %}
+  <div class="prose narrow{% if not post.cover %} first{% endif %}">{{ post.body|safe }}</div>
+  <div class="narrow"><a class="back" href="{% url 'news:list' %}">{% translate "← Усі новини" %}</a></div>
+</div></section>
+{% if others %}
+<section class="alt"><div class="wrap">
+  <div class="eyebrow">{% translate "Новини" %}</div>
+  <h2>{% translate "Інші новини" %}</h2>
+  <div class="projs three">{% for n in others %}{% include "includes/news_card.html" %}{% endfor %}</div>
+</div></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Сторінку не знайдено" %} — Укратомприлад{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  <div class="big" aria-hidden="true">404</div>
+  <h1>{% translate "Сторінку не знайдено" %}</h1>
+  <p>{% translate "Можливо, адресу введено з помилкою або сторінку було видалено." %}</p>
+</div></section>
+<section class="listsec"><div class="wrap act-row" style="margin-top:0"><a class="btn" href="{% url 'core:home' %}">{% translate "На головну" %}</a><a class="btn outline" href="{% url 'projects:list' %}">{% translate "Проєкти" %}</a></div></section>
+{% endblock %}

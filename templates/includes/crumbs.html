@@ -1,0 +1,1 @@
+{% load i18n %}<nav class="crumbs" aria-label="{% translate "Навігація" %}"><ol><li><a href="{% url 'core:home' %}">{% translate "Головна" %}</a></li>{% if parent_url %}<li><a href="{{ parent_url }}">{{ parent_title }}</a></li>{% endif %}<li aria-current="page"><span>{{ current }}</span></li></ol></nav>

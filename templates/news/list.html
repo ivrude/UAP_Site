@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Новини" %}{% if page_obj.number > 1 %} ({% blocktranslate with n=page_obj.number %}сторінка {{ n }}{% endblocktranslate %}){% endif %} — Укратомприлад{% endblock %}
+{% block description %}{% translate "Новини компанії." %}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  {% translate "Новини" as current %}{% include "includes/crumbs.html" %}
+  <h1>{% translate "Новини" %}</h1>
+  <p>{% translate "Новини компанії." %}</p>
+</div></section>
+<section class="listsec"><div class="wrap">
+  {% if posts %}
+  <div class="projs three in-list">{% for n in posts %}{% include "includes/news_card.html" %}{% endfor %}</div>
+  {% include "includes/pager.html" %}
+  {% else %}
+  <p class="empty">{% translate "Новин поки немає." %}</p>
+  {% endif %}
+</div></section>
+{% endblock %}

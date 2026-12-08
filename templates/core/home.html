@@ -1,6 +1,117 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-  {# Phase 1 placeholder; real layout comes from design/uap-vidkrytka.html in phase 3 #}
-  <h1>Укратомприлад</h1>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">{% translate "З 2003 року · Київ, Україна" %}</div>
+      <h1>{% translate "Радіаційна безпека для людей і навколишнього середовища. Інновації в теплоенергетиці." %}</h1>
+      <p>{% translate "Проєктуємо, виготовляємо та супроводжуємо системи радіаційного контролю, об’єкти атомної та теплової енергетики — від Чорнобильської зони відчуження до міст України." %}</p>
+      <div class="acts">
+        <a class="btn" href="#contacts">{% translate "Зв’язатися з нами" %}</a>
+        <a class="btn ghost" href="#directions">{% translate "Наші напрямки" %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% with facts=site_settings.facts.all %}{% if facts %}
+<div class="wrap">
+  <div class="facts">
+    {% for f in facts %}<div class="fact"><b>{{ f.value }}</b><span>{{ f.label }}</span></div>{% endfor %}
+  </div>
+</div>
+{% endif %}{% endwith %}
+
+<section id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="eyebrow">{% translate "Про нас" %}</div>
+        <h2>{% translate "Місія — захист людей і довкілля від шкідливого впливу радіації" %}</h2>
+        <p class="lead">{% translate "Повний цикл робіт: від проєктування до виготовлення, монтажу, пуско-налагодження та сервісу. Власна наукова й виробнича база, сертифікована вимірювальна лабораторія радіаційно-екологічного контролю." %}</p>
+      </div>
+      {# TODO: real photo «team at a site» from the client #}
+      <div class="photo" aria-hidden="true">{% translate "Фото: команда на об’єкті" %}</div>
+    </div>
+    <div class="adv">
+      <div class="point"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>{% translate "Досвід з 2003 року" %}</h3><p>{% translate "Команда з досвідом у ядерному приладобудуванні та експлуатації АЕС." %}</p></div>
+      <div class="point"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>{% translate "Міжнародна співпраця" %}</h3><p>{% translate "Проєкти з ЄК, МАГАТЕ, ЄБРР, НЕФКО, Світовим банком, GIZ — зокрема в умовах воєнного стану." %}</p></div>
+      <div class="point"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><h3>{% translate "Власні розробки" %}</h3><p>{% translate "Обладнання, програмне забезпечення та SCADA-системи власної розробки." %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="directions" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">{% translate "Напрямки діяльності" %}</div>
+    <h2>{% translate "Чим ми займаємося" %}</h2>
+    <div class="dirs">
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.00 8.54L7.50 4.21A9 9 0 0 1 16.50 4.21L14.00 8.54A4 4 0 0 0 10.00 8.54Z"/><path d="M16.00 12.00L21.00 12.00A9 9 0 0 1 16.50 19.79L14.00 15.46A4 4 0 0 0 16.00 12.00Z"/><path d="M10.00 15.46L7.50 19.79A9 9 0 0 1 3.00 12.00L8.00 12.00A4 4 0 0 0 10.00 15.46Z"/><circle cx="12" cy="12" r="1.5"/></svg><div><h3>{% translate "Чорнобильська зона відчуження" %}</h3><p>{% translate "Системи моніторингу та роботи на об’єктах «Вектор», ЧАЕС та інших." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M6.3 11.3l1 .6M12 8.5V9.700M17.700 11.300l-1 .6"/></svg><div><h3>{% translate "Радіаційний контроль" %}</h3><p>{% translate "Моніторинг, виявлення радіоактивних і ядерних матеріалів, раннє попередження." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 3.200 5 5 5 10a5 5 0 0 1-10 0c0-2 .9-3.300 2-4.500.4 1.600 1.100 2.300 2 2.500.3-3-.5-5 1-8z"/></svg><div><h3>{% translate "Теплоенергетика" %}</h3><p>{% translate "Проєктування, модернізація та будівництво котелень; постачання генераторних установок." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.500"/><ellipse cx="12" cy="12" rx="9" ry="3.500" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.500" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.200"/></svg><div><h3>{% translate "Атомна енергетика" %}</h3><p>{% translate "Підприємства ядерного паливного циклу, тренажери, стенди, АСУ ТП." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="6" ry="2.500"/><path d="M6 6v12c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500V6"/><path d="M6 12c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500"/></svg><div><h3>{% translate "Поводження з РАВ" %}</h3><p>{% translate "Пакування, тимчасове зберігання й транспортування відходів та відпрацьованих джерел." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+      <article class="dir"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.500 15h9"/></svg><div><h3>{% translate "Вимірювальна лабораторія" %}</h3><p>{% translate "Атестована лабораторія радіаційно-екологічного контролю." %}</p><a href="#contacts">{% translate "Дізнатися більше →" %}</a></div></article>
+    </div>
+  </div>
+</section>
+
+{% if projects %}
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">{% translate "Проєкти" %}</div>
+    <h2>{% translate "Обрані проєкти" %}</h2>
+    <div class="projs">{% for p in projects %}{% include "includes/project_card.html" %}{% endfor %}</div>
+    <div class="more-row"><a class="textlink" href="{% url 'projects:list' %}">{% translate "Усі проєкти →" %}</a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if partners_with_logo or partners_text %}
+<section id="partners" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">{% translate "Партнери" %}</div>
+    <h2>{% translate "Нам довіряють" %}</h2>
+    {% if partners_with_logo %}
+    <div class="logos">{% for p in partners_with_logo %}{% if p.url %}<a class="logo-tile" href="{{ p.url }}" target="_blank" rel="noopener"><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy"><span class="sr"> ({% translate "відкриється в новій вкладці" %})</span></a>{% else %}<div class="logo-tile"><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy"></div>{% endif %}{% endfor %}</div>
+    {% endif %}
+    {% if partners_text %}
+    <div class="chips">{% for p in partners_text %}{% if p.url %}<a class="chip" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}<span class="sr"> ({% translate "відкриється в новій вкладці" %})</span></a>{% else %}<span class="chip">{{ p.name }}</span>{% endif %}{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if certificates %}
+<section id="certificates">
+  <div class="wrap">
+    <div class="eyebrow">{% translate "Сертифікати" %}</div>
+    <h2>{% translate "Наші сертифікати" %}</h2>
+    <p class="lead">{% translate "Системи менеджменту, сертифіковані за міжнародними стандартами ISO." %}</p>
+    <div class="certs">{% for c in certificates %}<article class="cert"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16" cy="16" r="3"/><path d="M14.700 18.600L14 22l2-1 2 1-.7-3.400"/></svg><h3>{{ c.name }}</h3>{% if c.sub_name %}<p>{{ c.sub_name }}</p>{% endif %}<a href="{{ c.file.url }}" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.500 11L12 15.500 16.500 11M5 20h14"/></svg><span>{% translate "Завантажити PDF" %}</span><span class="sr"> — {{ c.name }}</span></a></article>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <div class="cols">
+      {# TODO: real team photo from the client #}
+      <div class="photo" aria-hidden="true">{% translate "Фото: команда" %}</div>
+      <div>
+        <div class="eyebrow">{% translate "Команда" %}</div>
+        <h2>{% translate "Інженери з понад 20-річним досвідом" %}</h2>
+        <p class="lead">{% translate "Фахівці з приладобудування, програмного забезпечення, теплоенергетики та управління проєктами." %}</p>
+      </div>
+    </div>
+    {% if team %}
+    <ul class="team">
+      {% for m in team %}<li class="member">{% if m.photo %}<div class="photo has-img"><img class="media" src="{{ m.photo.url }}" alt="" loading="lazy"></div>{% else %}<div class="photo" aria-hidden="true">{% translate "Фото" %}</div>{% endif %}<h3>{{ m.name }}</h3><p>{{ m.position }}</p></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+
+{% include "includes/contact.html" %}
 {% endblock %}

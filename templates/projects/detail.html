@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ project.title }} — Укратомприлад{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block content %}
+{% with has_media=images|default:project.cover %}
+<section class="pagehead{% if has_media %} overlap{% endif %}"><div class="wrap">
+  {% url 'projects:list' as parent_url %}{% translate "Проєкти" as parent_title %}{% with current=project.title %}{% include "includes/crumbs.html" %}{% endwith %}
+  <div class="eyebrow">{{ project.category.name }}</div>
+  <h1>{{ project.title }}</h1>
+  <p>{{ project.summary }}</p>
+</div></section>
+<section class="detail"><div class="wrap">
+  {% if images %}
+  <div class="carousel" role="region" aria-roledescription="{% translate "карусель" %}" aria-label="{% translate "Фотографії проєкту" %}">
+    <div class="car-track" tabindex="0">
+      {% for img in images %}<figure class="car-slide" role="group" aria-roledescription="{% translate "слайд" %}" aria-label="{{ forloop.counter }} / {{ images|length }}"><img class="media" src="{{ img.image.url }}" alt="{{ img.caption }}"{% if not forloop.first %} loading="lazy"{% endif %}><figcaption>{{ img.caption }}</figcaption></figure>{% endfor %}
+    </div>
+    {% if images|length > 1 %}
+    <button type="button" class="car-btn prev" aria-label="{% translate "Попереднє фото" %}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="car-btn next" aria-label="{% translate "Наступне фото" %}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="car-count" aria-live="polite">1 / {{ images|length }}</div>
+    {% endif %}
+  </div>
+  {% elif project.cover %}
+  <div class="photo cover has-img"><img class="media" src="{{ project.cover.url }}" alt="{{ project.cover_alt }}"></div>
+  {% endif %}
+  <div class="prose narrow{% if not has_media %} first{% endif %}">{{ project.body|safe }}</div>
+  <div class="narrow"><a class="back" href="{% url 'projects:list' %}">{% translate "← Усі проєкти" %}</a></div>
+</div></section>
+{% endwith %}
+{% if others %}
+<section class="alt"><div class="wrap">
+  <div class="eyebrow">{% translate "Проєкти" %}</div>
+  <h2>{% translate "Інші проєкти" %}</h2>
+  <div class="projs three">{% for p in others %}{% include "includes/project_card.html" %}{% endfor %}</div>
+</div></section>
+{% endif %}
+{% endblock %}

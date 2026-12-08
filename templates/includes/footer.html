@@ -1,0 +1,2 @@
+{% load i18n %}{% now "Y" as year %}
+<footer><div class="wrap"><span>© {{ year }} {% translate "Корпорація «Укратомприлад»" %}{% if site_settings.footer_text %}. {{ site_settings.footer_text }}{% endif %}</span><nav class="foot-links" aria-label="{% translate "Додаткове меню" %}"><a href="{% url 'news:list' %}">{% translate "Новини" %}</a><a href="{% url 'vacancies:list' %}">{% translate "Вакансії" %}</a><a href="{% url 'core:privacy' %}">{% translate "Політика конфіденційності" %}</a></nav></div></footer>

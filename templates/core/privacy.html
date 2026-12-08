@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Політика конфіденційності" %} — Укратомприлад{% endblock %}
+{% block description %}{% translate "Як ми обробляємо дані, які ви залишаєте у формі зв’язку." %}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  {% translate "Політика конфіденційності" as current %}{% include "includes/crumbs.html" %}
+  <h1>{% translate "Політика конфіденційності" %}</h1>
+  <p>{% translate "Як ми обробляємо дані, які ви залишаєте у формі зв’язку." %}</p>
+</div></section>
+<section class="listsec"><div class="wrap">
+  {% if site_settings.privacy_body %}
+  <div class="prose narrow first">{{ site_settings.privacy_body|safe }}</div>
+  {% else %}
+  {# TODO: legal text from the client (Settings → Privacy policy in the admin) #}
+  <div class="prose narrow first"><p>{% translate "Текст політики конфіденційності буде додано найближчим часом." %}</p></div>
+  {% endif %}
+</div></section>
+{% endblock %}

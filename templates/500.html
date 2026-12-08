@@ -1,0 +1,22 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% translate "Помилка сервера" %} — Укратомприлад</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  {# Self-contained: no database queries, no context processors. #}
+  <main id="main">
+    <section class="pagehead"><div class="wrap">
+      <div class="big" aria-hidden="true">500</div>
+      <h1>{% translate "Щось пішло не так" %}</h1>
+      <p>{% translate "На сервері сталася помилка. Спробуйте оновити сторінку трохи пізніше." %}</p>
+    </div></section>
+    <section class="listsec"><div class="wrap act-row" style="margin-top:0"><a class="btn" href="/{{ LANGUAGE_CODE }}/">{% translate "На головну" %}</a></div></section>
+  </main>
+</body>
+</html>

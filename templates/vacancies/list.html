@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Вакансії" %} — Укратомприлад{% endblock %}
+{% block description %}{% translate "Приєднуйтесь до команди." %}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  {% translate "Вакансії" as current %}{% include "includes/crumbs.html" %}
+  <h1>{% translate "Вакансії" %}</h1>
+  <p>{% translate "Приєднуйтесь до команди." %}</p>
+</div></section>
+<section class="listsec"><div class="wrap">
+  {% if vacancies %}
+  <div class="vacs">{% for v in vacancies %}<a class="vac" href="{% url 'vacancies:detail' v.slug %}"><div><h3>{{ v.title }}</h3><p>{{ v.summary }}</p></div><span class="go" aria-hidden="true">{% translate "Детальніше →" %}</span></a>{% endfor %}</div>
+  {% else %}
+  <p class="empty">{% translate "Зараз відкритих вакансій немає." %}</p>
+  {% endif %}
+  <div class="box-note"><div><h3>{% translate "Не знайшли потрібну вакансію?" %}</h3><p>{% translate "Напишіть нам, і ми розглянемо вашу кандидатуру." %}</p></div><a class="btn" href="{% url 'core:home' %}?type=vacancy#contacts">{% translate "Написати нам" %}</a></div>
+</div></section>
+{% endblock %}

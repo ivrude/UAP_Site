@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Проєкти" %}{% if current_category %}: {{ current_category.name }}{% endif %} — Укратомприлад{% endblock %}
+{% block description %}{% translate "Реалізовані проєкти у сфері радіаційної безпеки та теплоенергетики." %}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  {% translate "Проєкти" as current %}{% include "includes/crumbs.html" %}
+  <h1>{% translate "Проєкти" %}</h1>
+  <p>{% translate "Реалізовані проєкти у сфері радіаційної безпеки та теплоенергетики." %}</p>
+</div></section>
+<section class="listsec"><div class="wrap">
+  {% if categories|length > 1 %}
+  <nav class="filters" aria-label="{% translate "Категорії" %}">
+    <a href="{% url 'projects:list' %}" {% if not current_category %}aria-current="true"{% endif %}>{% translate "Усі" %}</a>
+    {% for c in categories %}<a href="?category={{ c.slug }}" {% if c == current_category %}aria-current="true"{% endif %}>{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if projects %}
+  <div class="projs three in-list">{% for p in projects %}{% include "includes/project_card.html" %}{% endfor %}</div>
+  {% else %}
+  <p class="empty">{% translate "Проєктів поки немає." %}</p>
+  {% endif %}
+</div></section>
+{% endblock %}
