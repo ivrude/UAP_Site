@@ -1,11 +1,15 @@
 import os
+import re
 import uuid
+import xml.etree.ElementTree as ET
 
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.utils.deconstruct import deconstructible
 from django.utils.translation import gettext_lazy as _
+from PIL import Image, UnidentifiedImageError
 
+from .images import ALLOWED_FORMATS, MAX_PIXELS, is_svg
 from .slugs import make_slug
 
 IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"]
@@ -29,6 +33,108 @@ class MaxFileSizeValidator:
         return isinstance(other, MaxFileSizeValidator) and self.max_mb == other.max_mb
 
 
+def _check_raster(file):
+    try:
+        file.seek(0)
+        with Image.open(file) as img:
+            fmt, (w, h) = img.format, img.size
+            if w * h > MAX_PIXELS:
+                raise ValidationError(
+                    _("Зображення завелике: %(mp)s Мп, максимум %(max)s Мп."),
+                    code="too_many_pixels", params={"mp": round(w * h / 1e6), "max": MAX_PIXELS // 1_000_000})
+            img.verify()
+    except ValidationError:
+        raise
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, SyntaxError, ValueError):
+        raise ValidationError(_("Файл не є зображенням або пошкоджений."), code="invalid_image")
+    finally:
+        file.seek(0)
+    if fmt not in ALLOWED_FORMATS:
+        raise ValidationError(_("Дозволені формати: JPEG, PNG, WebP."), code="invalid_format")
+
+
+_SVG_FORBIDDEN_TAGS = {"script", "foreignobject", "iframe", "embed", "object", "handler", "listener"}
+
+
+def _check_svg(file):
+    file.seek(0)
+    data = file.read()
+    file.seek(0)
+    error = ValidationError(
+        _("SVG містить небезпечні елементи (скрипти, обробники подій або зовнішні посилання). "
+          "Збережіть логотип як PNG або очистіть SVG."), code="unsafe_svg")
+    lowered = data.lower()
+    if b"<!doctype" in lowered or b"<!entity" in lowered:
+        raise error
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        raise ValidationError(_("Файл SVG пошкоджений."), code="invalid_svg")
+    if root.tag.rsplit("}", 1)[-1].lower() != "svg":
+        raise ValidationError(_("Файл SVG пошкоджений."), code="invalid_svg")
+    for el in root.iter():
+        if el.tag.rsplit("}", 1)[-1].lower() in _SVG_FORBIDDEN_TAGS:
+            raise error
+        for attr, value in el.attrib.items():
+            local = attr.rsplit("}", 1)[-1].lower()
+            v = value.strip().lower()
+            if local.startswith("on") or "javascript:" in v:
+                raise error
+            if local == "href" and v and not v.startswith("#"):
+                raise error
+            if local == "style" and _unsafe_css(v):
+                raise error
+        if el.tag.rsplit("}", 1)[-1].lower() == "style" and _unsafe_css((el.text or "").lower()):
+            raise error
+
+
+_CSS_URL = re.compile(r"url\(\s*['\"]?\s*([^'\")\s]*)")
+
+
+def _unsafe_css(css):
+    """CSS may only reference fragments inside the same SVG (url(#id)); no @import or external URLs."""
+    return "@import" in css or any(not ref.startswith("#") for ref in _CSS_URL.findall(css))
+
+
+@deconstructible
+class ImageContentValidator:
+    """Checks the real file content (not just the extension): JPEG/PNG/WebP within the pixel limit,
+    or — when ``allow_svg`` — a safe SVG."""
+
+    def __init__(self, allow_svg=False):
+        self.allow_svg = allow_svg
+
+    def __call__(self, file):
+        if not file:
+            return
+        if is_svg(getattr(file, "name", "")):
+            if not self.allow_svg:
+                raise ValidationError(_("Дозволені формати: JPEG, PNG, WebP."), code="invalid_format")
+            _check_svg(file)
+        else:
+            _check_raster(file)
+
+    def __eq__(self, other):
+        return isinstance(other, ImageContentValidator) and self.allow_svg == other.allow_svg
+
+
+@deconstructible
+class PdfContentValidator:
+    """The file must really be a PDF (``%PDF-`` header), not just have a .pdf extension."""
+
+    def __call__(self, file):
+        if not file:
+            return
+        file.seek(0)
+        head = file.read(1024)
+        file.seek(0)
+        if not head.lstrip().startswith(b"%PDF-"):
+            raise ValidationError(_("Файл не є документом PDF."), code="invalid_pdf")
+
+    def __eq__(self, other):
+        return isinstance(other, PdfContentValidator)
+
+
 @deconstructible
 class UploadTo:
     """Stores uploads as ``<prefix>/<latin-name>-<random>.<ext>``: readable, ASCII-only, no collisions."""
@@ -45,6 +151,7 @@ class UploadTo:
         return isinstance(other, UploadTo) and self.prefix == other.prefix
 
 
-image_validators = [FileExtensionValidator(IMAGE_EXTENSIONS), MaxFileSizeValidator(8)]
-logo_validators = [FileExtensionValidator(LOGO_EXTENSIONS), MaxFileSizeValidator(2)]
-pdf_validators = [FileExtensionValidator(["pdf"]), MaxFileSizeValidator(10)]
+image_validators = [FileExtensionValidator(IMAGE_EXTENSIONS), MaxFileSizeValidator(8), ImageContentValidator()]
+logo_validators = [FileExtensionValidator(LOGO_EXTENSIONS), MaxFileSizeValidator(2),
+                   ImageContentValidator(allow_svg=True)]
+pdf_validators = [FileExtensionValidator(["pdf"]), MaxFileSizeValidator(10), PdfContentValidator()]
