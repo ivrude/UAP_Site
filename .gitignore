@@ -27,3 +27,7 @@ staticfiles/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local dev-only demo data loader (owner decision: not committed)
+apps/core/management/commands/load_demo.py
+*.mo
