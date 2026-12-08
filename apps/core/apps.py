@@ -7,4 +7,9 @@ class CoreConfig(AppConfig):
     verbose_name = _("Налаштування")
 
     def ready(self):
+        from django.contrib import admin
+
         from . import signals  # noqa: F401
+        from .admin_login import ThrottledAdminAuthenticationForm
+
+        admin.site.login_form = ThrottledAdminAuthenticationForm

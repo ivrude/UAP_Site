@@ -174,6 +174,9 @@ CACHES = {
 CONTACT_RATE_LIMIT = env_int("CONTACT_RATE_LIMIT", 5)            # submissions per window per IP
 CONTACT_RATE_WINDOW = env_int("CONTACT_RATE_WINDOW", 600)        # seconds
 CONTACT_MIN_FILL_SECONDS = env_int("CONTACT_MIN_FILL_SECONDS", 3)
+# Admin login brute-force protection: failed attempts per IP and per username within the window.
+ADMIN_LOGIN_LIMIT = env_int("ADMIN_LOGIN_LIMIT", 5)
+ADMIN_LOGIN_WINDOW = env_int("ADMIN_LOGIN_WINDOW", 900)          # seconds
 # Number of reverse proxies in front of the app whose X-Forwarded-For can be trusted (0 = use REMOTE_ADDR).
 TRUSTED_PROXY_COUNT = env_int("DJANGO_TRUSTED_PROXY_COUNT", 0)
 

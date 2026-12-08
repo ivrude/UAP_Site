@@ -1,30 +1,15 @@
-"""Fixed-window rate limit per client IP, stored in the shared (database) cache."""
+"""Contact form rate limit per client IP (see apps.core.ratelimit)."""
 from django.conf import settings
-from django.core.cache import cache
 
+from apps.core import ratelimit as rl
+from apps.core.ratelimit import client_ip  # noqa: F401  (re-exported for the view and tests)
 
-def client_ip(request):
-    """Client IP: REMOTE_ADDR, or the address added by the N-th trusted proxy in X-Forwarded-For."""
-    proxies = settings.TRUSTED_PROXY_COUNT
-    if proxies > 0:
-        chain = [p.strip() for p in request.META.get("HTTP_X_FORWARDED_FOR", "").split(",") if p.strip()]
-        if len(chain) >= proxies:
-            return chain[-proxies]
-    return request.META.get("REMOTE_ADDR", "")
-
-
-def _key(ip):
-    return f"contact-rl:{ip}"
+SCOPE = "contact"
 
 
 def is_limited(ip):
-    return (cache.get(_key(ip)) or 0) >= settings.CONTACT_RATE_LIMIT
+    return rl.is_limited(SCOPE, ip, settings.CONTACT_RATE_LIMIT)
 
 
 def hit(ip):
-    key = _key(ip)
-    if not cache.add(key, 1, timeout=settings.CONTACT_RATE_WINDOW):
-        try:
-            cache.incr(key)
-        except ValueError:  # expired between add() and incr()
-            cache.add(key, 1, timeout=settings.CONTACT_RATE_WINDOW)
+    rl.hit(SCOPE, ip, settings.CONTACT_RATE_WINDOW)

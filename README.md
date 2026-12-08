@@ -72,6 +72,11 @@ docker compose exec web python manage.py rebuild_images   # перегенеру
 - `/sitemap.xml` (обидві мови, hreflang), `/robots.txt`; JSON-LD: `Organization` (головна), `BreadcrumbList`, `NewsArticle`.
 - Картинка для соцмереж за замовчуванням: `static/img/og-default.png` (1200×630).
 
+## Безпека
+
+- Rich text з адмінки очищується від небезпечного HTML (`nh3`, білий список тегів панелі CKEditor) при збереженні та при виводі (фільтр `|rich`).
+- Вхід в адмінку: після `ADMIN_LOGIN_LIMIT` (5) невдалих спроб з одного IP або для одного логіна вхід блокується на `ADMIN_LOGIN_WINDOW` (900 с). Розблокувати раніше: `docker compose exec web python manage.py shell -c "from django.core.cache import cache; cache.clear()"`.
+
 ## Команди
 
 ```bash

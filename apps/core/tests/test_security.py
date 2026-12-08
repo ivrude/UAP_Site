@@ -1,4 +1,6 @@
-from django.test import TestCase
+from django.contrib.auth.models import User
+from django.core.cache import cache
+from django.test import TestCase, override_settings
 
 from apps.core.html import clean_html
 from apps.core.models import SiteSettings
@@ -65,3 +67,42 @@ class SanitizeOnOutputTests(TestCase):
                 self.assertNotIn("alert(1)", body)
                 self.assertNotIn("javascript:", body)
                 self.assertIn("Текст", body)
+
+
+@override_settings(ADMIN_LOGIN_LIMIT=3, ADMIN_LOGIN_WINDOW=900, TRUSTED_PROXY_COUNT=0)
+class AdminLoginThrottleTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        User.objects.create_superuser("boss", "boss@example.com", "correct-horse-battery")
+
+    def login(self, username="boss", password="wrong", ip="10.0.0.1"):
+        return self.client.post("/admin/login/", {"username": username, "password": password, "next": "/admin/"},
+                                REMOTE_ADDR=ip)
+
+    def test_locked_after_limit_even_with_right_password(self):
+        for _ in range(3):
+            self.assertEqual(self.login().status_code, 200)
+        r = self.login(password="correct-horse-battery")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Забагато невдалих спроб входу")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_username_locked_from_other_ips(self):
+        for i in range(3):
+            self.login(ip=f"10.0.1.{i}")
+        self.assertContains(self.login(password="correct-horse-battery", ip="10.0.2.1"), "Забагато невдалих")
+
+    def test_ip_locked_for_other_usernames(self):
+        for i in range(3):
+            self.login(username=f"user{i}")
+        self.assertContains(self.login(username="someone"), "Забагато невдалих")
+
+    def test_success_below_limit_resets_username_counter(self):
+        self.login()
+        self.login()
+        r = self.login(password="correct-horse-battery")
+        self.assertEqual(r.status_code, 302)
+        self.client.logout()
+        for i in range(2):
+            self.login(ip=f"10.0.3.{i}")
+        self.assertEqual(self.login(password="correct-horse-battery", ip="10.0.4.1").status_code, 302)

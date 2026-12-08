@@ -101,6 +101,10 @@ msgstr ""
 msgid "Забагато звернень за короткий час. Спробуйте, будь ласка, трохи пізніше."
 msgstr "Too many requests in a short time. Please try again a little later."
 
+#, python-format
+msgid "Забагато невдалих спроб входу. Спробуйте, будь ласка, через %(minutes)s хв."
+msgstr "Too many failed login attempts. Please try again in %(minutes)s min."
+
 msgid "Дякуємо! Ваше звернення отримано, ми відповімо найближчим часом."
 msgstr "Thank you! We have received your request and will reply soon."
 
