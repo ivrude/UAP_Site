@@ -163,3 +163,13 @@ class FaviconTests(TestCase):
         self.assertEqual(r["Content-Type"], "image/x-icon")
         self.assertTrue(b"".join(r).startswith(b"\x00\x00\x01\x00"))  # ICO header
         self.assertContains(self.client.get("/uk/"), 'rel="icon"')
+
+
+class AdminSessionTests(TestCase):
+    def test_admin_session_expires_after_working_day(self):
+        User.objects.create_superuser("boss", "boss@example.com", "correct-horse-battery")
+        r = self.client.post("/admin/login/", {"username": "boss", "password": "correct-horse-battery",
+                                               "next": "/admin/"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.cookies["sessionid"]["max-age"], 8 * 3600)
+        self.assertTrue(r.cookies["sessionid"]["httponly"])

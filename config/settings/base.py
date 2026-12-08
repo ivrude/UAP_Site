@@ -81,6 +81,9 @@ DATABASES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Sessions are used only by the admin: log staff out after a working day instead of Django's 2 weeks.
+SESSION_COOKIE_AGE = env_int("DJANGO_SESSION_AGE", 8 * 3600)  # seconds
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
