@@ -52,6 +52,16 @@ docker compose exec worker python manage.py check_task_queue         # чи об
 docker compose exec worker python manage.py prune_db_task_results --help   # очищення старих записів задач
 ```
 
+## Зображення
+
+Під час завантаження фото повертається за EXIF-орієнтацією, EXIF (зокрема GPS) видаляється, розмір обмежується 2560px.
+Поруч з оригіналом створюються WebP-мініатюри (`*.w480.webp`, `*.w960.webp`, `*.w1600.webp`; логотипи — 200/400).
+SVG-логотипи перевіряються на скрипти й зовнішні посилання; сертифікати — лише справжні PDF.
+
+```bash
+docker compose exec web python manage.py rebuild_images   # перегенерувати мініатюри (після деплою/зміни розмірів)
+```
+
 ## Команди
 
 ```bash
