@@ -173,3 +173,15 @@ class AdminSessionTests(TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertEqual(r.cookies["sessionid"]["max-age"], 8 * 3600)
         self.assertTrue(r.cookies["sessionid"]["httponly"])
+
+
+class RateLimitStorageTests(TestCase):
+    def test_counters_survive_a_flood_of_other_keys(self):
+        from apps.core import ratelimit as rl
+
+        cache.clear()
+        names = [f"user{i}" for i in range(400)]  # more than Django's default MAX_ENTRIES (300)
+        for name in names:
+            rl.hit("login-user", name, 900)
+        # Nothing was culled: with the default limit about a third of the counters would be gone.
+        self.assertEqual(sum(rl.count("login-user", name) for name in names), 400)

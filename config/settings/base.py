@@ -166,11 +166,14 @@ CKEDITOR_5_CONFIGS = {
     },
 }
 
-# Shared cache in PostgreSQL (works across gunicorn workers; used by the contact form rate limit).
+# Shared cache in PostgreSQL (works across gunicorn workers; holds the rate-limit counters).
+# MAX_ENTRIES well above Django's default 300: otherwise a flood of distinct keys (many IPs or usernames)
+# culls the table and resets the counters, e.g. failed admin logins.
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "django_cache",
+        "OPTIONS": {"MAX_ENTRIES": 10000},
     }
 }
 
