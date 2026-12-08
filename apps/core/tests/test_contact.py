@@ -5,7 +5,9 @@ from unittest import mock
 from django.contrib.auth.models import User
 from django.core import mail, signing
 from django.core.cache import cache
-from django.test import RequestFactory, TestCase, override_settings
+from django.core.management import call_command
+from django.test import RequestFactory, TestCase, TransactionTestCase, override_settings
+from django_tasks_db.models import DBTaskResult
 
 from apps.contact.forms import TS_SALT
 from apps.contact.models import Message
@@ -23,15 +25,22 @@ VALID = {"name": "Іван Петренко", "email": "ivan@example.com", "type
          "text": "Хочемо обговорити участь у тендері.", "consent": "on", "website": ""}
 
 
+IMMEDIATE = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}
+DATABASE = {"default": {"BACKEND": "django_tasks_db.DatabaseBackend"}}
+
+
 @override_settings(CONTACT_RECIPIENT="staff@example.com", DEFAULT_FROM_EMAIL="site@example.com",
-                   CONTACT_RATE_LIMIT=5, TRUSTED_PROXY_COUNT=0)
+                   CONTACT_RATE_LIMIT=5, TRUSTED_PROXY_COUNT=0, TASKS=IMMEDIATE)
 class ContactFormTests(TestCase):
+    """Tasks run immediately here; the real queue + worker path is covered in QueuedEmailTests."""
+
     def setUp(self):
         cache.clear()
 
     def post(self, lang="uk", age=10, ip="10.0.0.1", **overrides):
         data = {**VALID, "ts": ts(age), **overrides}
-        return self.client.post(f"/{lang}/contact/", data, REMOTE_ADDR=ip)
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(f"/{lang}/contact/", data, REMOTE_ADDR=ip)
 
     # --- happy path -------------------------------------------------------
     def test_valid_submission_saves_emails_and_redirects(self):
@@ -125,13 +134,19 @@ class ContactFormTests(TestCase):
 
     # --- email robustness -------------------------------------------------
     def test_smtp_failure_keeps_message(self):
-        with mock.patch("django.core.mail.EmailMessage.send", side_effect=smtplib.SMTPException("down")), \
-                self.assertLogs("apps.contact.views", level="ERROR") as logs:
+        with mock.patch("django.core.mail.EmailMessage.send", side_effect=smtplib.SMTPException("down")),                 self.assertLogs("apps.contact.tasks", level="ERROR") as logs:
             r = self.post()
         self.assertRedirects(r, "/uk/#form-msg", fetch_redirect_response=False)
         self.assertEqual(Message.objects.count(), 1)
         self.assertIn("Could not email contact message", logs.output[0])
         self.assertNotContains(self.client.get(r["Location"]), "down")
+
+    def test_enqueue_failure_keeps_message(self):
+        broken = mock.Mock(**{"enqueue.side_effect": RuntimeError("queue")})
+        with mock.patch("apps.contact.views.send_contact_notification", broken),                 self.assertLogs("apps.contact.views", level="ERROR"):
+            r = self.post()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(Message.objects.count(), 1)
 
     def test_header_injection_in_name(self):
         self.post(name="Ivan\r\nBcc: victim@example.com")
@@ -146,6 +161,46 @@ class ContactFormTests(TestCase):
             self.assertEqual(self.post().status_code, 302)
         self.assertEqual(Message.objects.count(), 1)
         self.assertEqual(len(mail.outbox), 0)
+
+
+@override_settings(CONTACT_RECIPIENT="staff@example.com", DEFAULT_FROM_EMAIL="site@example.com",
+                   CONTACT_RATE_LIMIT=5, TASKS=DATABASE)
+class QueuedEmailTests(TransactionTestCase):
+    """The real path: the request only enqueues; `db_worker` sends the email.
+    TransactionTestCase: the worker opens/closes its own DB connections."""
+
+    def setUp(self):
+        cache.clear()
+
+    def test_request_enqueues_and_worker_sends(self):
+        r = self.client.post("/en/contact/", {**VALID, "ts": ts()})  # autocommit: on_commit runs at once
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(len(mail.outbox), 0)  # nothing sent during the request
+        task = DBTaskResult.objects.get()
+        self.assertEqual(task.status, "READY")
+        self.assertEqual(task.args_kwargs["args"][0], Message.objects.get().pk)
+        self.assertEqual(task.args_kwargs["args"][1], "en")
+
+        call_command("db_worker", batch=True, startup_delay=False, verbosity=0)
+        task.refresh_from_db()
+        self.assertEqual(task.status, "SUCCESSFUL")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].reply_to, ["ivan@example.com"])
+
+    def test_failed_send_marks_task_failed(self):
+        self.client.post("/uk/contact/", {**VALID, "ts": ts()})
+        with mock.patch("django.core.mail.EmailMessage.send", side_effect=smtplib.SMTPException("down")),                 self.assertLogs("apps.contact.tasks", level="ERROR"):
+            call_command("db_worker", batch=True, startup_delay=False, verbosity=0)
+        self.assertEqual(DBTaskResult.objects.get().status, "FAILED")
+        self.assertEqual(Message.objects.count(), 1)
+
+    def test_queue_healthcheck(self):
+        call_command("check_task_queue", stdout=mock.Mock())  # empty queue → ok
+        self.client.post("/uk/contact/", {**VALID, "ts": ts()})
+        DBTaskResult.objects.update(enqueued_at="2000-01-01T00:00:00Z")
+        from django.core.management import CommandError
+        with self.assertRaises(CommandError):
+            call_command("check_task_queue", "--max-wait", "60")
 
 
 class ClientIpTests(TestCase):
