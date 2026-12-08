@@ -77,6 +77,7 @@ docker compose exec web python manage.py rebuild_images   # перегенеру
 - Rich text з адмінки очищується від небезпечного HTML (`nh3`, білий список тегів панелі CKEditor) при збереженні та при виводі (фільтр `|rich`).
 - Вхід в адмінку: після `ADMIN_LOGIN_LIMIT` (5) невдалих спроб з одного IP або для одного логіна вхід блокується на `ADMIN_LOGIN_WINDOW` (900 с). Розблокувати раніше: `docker compose exec web python manage.py shell -c "from django.core.cache import cache; cache.clear()"`.
 - Завантаження зображень у текст CKEditor вимкнено (`/ckeditor5/image_upload/` завжди повертає 403): фото додаються лише через поля моделей з перевіркою вмісту.
+- Заголовки `Content-Security-Policy` і `Permissions-Policy` ставить `apps.core.middleware.SecurityHeadersMiddleware` (`CSP_PUBLIC` / `CSP_ADMIN` у `base.py`). Публічні сторінки: лише власні файли, без inline-скриптів і стилів — не додавайте в шаблони `style="…"` чи `<script>` без `src`. nginx не повинен дублювати CSP для відповідей Django (лише для `/media/`).
 
 ## Команди
 

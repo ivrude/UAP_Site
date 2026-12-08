@@ -199,6 +199,7 @@ h1[tabindex="-1"]:focus{outline:none}
 .btn.outline{background:transparent;color:var(--text);border-color:var(--field-line)}
 .btn.outline:hover{background:var(--surface-2);border-color:var(--text)}
 .act-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.act-row.flush{margin-top:0}
 .narrow{max-width:760px;margin-inline:auto}
 
 /* ===== 11. Detail pages, prose, carousel ===== */

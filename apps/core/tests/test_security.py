@@ -1,3 +1,5 @@
+import re
+
 from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.files.storage import default_storage
@@ -125,3 +127,30 @@ class EditorUploadDisabledTests(TestCase):
         r = self.client.get("/admin/news/newspost/add/")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "/ckeditor5/image_upload/")
+
+
+class SecurityHeadersTests(TestCase):
+    def test_public_pages_strict_csp_and_no_inline_code(self):
+        cat = Category.objects.create(name_uk="К")
+        project = Project.objects.create(category=cat, title_uk="П", summary_uk="s", body_uk="<p>b</p>",
+                                         published=True)
+        inline_script = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", re.I)
+        for url in ("/uk/", "/en/", "/uk/projects/", f"/uk/projects/{project.slug}/", "/uk/news/",
+                    "/uk/vacancies/", "/uk/privacy/", "/uk/no-such-page/"):
+            with self.subTest(url=url):
+                r = self.client.get(url)
+                csp = r.headers["Content-Security-Policy"]
+                self.assertIn("script-src 'self';", csp)
+                self.assertNotIn("unsafe-inline", csp)
+                self.assertIn("frame-ancestors 'none'", csp)
+                self.assertIn("camera=()", r.headers["Permissions-Policy"])
+                html = r.content.decode()
+                self.assertNotRegex(html, r"\sstyle=")
+                self.assertNotRegex(html, inline_script)
+                self.assertNotRegex(html, r"\son[a-z]+=")
+
+    def test_admin_policy_allows_inline_styles_only(self):
+        r = self.client.get("/admin/login/")
+        csp = r.headers["Content-Security-Policy"]
+        self.assertIn("style-src 'self' 'unsafe-inline'", csp)
+        self.assertIn("script-src 'self';", csp)

@@ -35,6 +35,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.middleware.SecurityHeadersMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -190,3 +191,13 @@ TASKS = {
 # indexing stays off (robots.txt "Disallow: /" + meta noindex) until DJANGO_SEO_INDEX=1 in production.
 SITE_URL = env_str("DJANGO_SITE_URL", "").rstrip("/")
 SEO_INDEX = env_bool("DJANGO_SEO_INDEX", False)
+
+# Security headers (apps.core.middleware.SecurityHeadersMiddleware). Public pages load only the site's own
+# files; the admin (Django admin + CKEditor 5) also needs inline styles and blob:/data: images.
+_CSP_COMMON = ("object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
+               "font-src 'self'; connect-src 'self'; manifest-src 'self'")
+CSP_PUBLIC = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " + _CSP_COMMON
+CSP_ADMIN = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+             "img-src 'self' data: blob:; " + _CSP_COMMON)
+PERMISSIONS_POLICY = ("accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), "
+                      "microphone=(), payment=(), usb=()")
