@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block title %}{% translate "Політика конфіденційності" %} — Укратомприлад{% endblock %}
-{% block description %}{% translate "Як ми обробляємо дані, які ви залишаєте у формі зв’язку." %}{% endblock %}
+{% block seo %}{% translate "Політика конфіденційності" as t %}{% translate "Як ми обробляємо дані, які ви залишаєте у формі зв’язку." as d %}{% seo_meta title=t description=d %}{% endblock %}
 {% block content %}
 <section class="pagehead"><div class="wrap">
   {% translate "Політика конфіденційності" as current %}{% include "includes/crumbs.html" %}

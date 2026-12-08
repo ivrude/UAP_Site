@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block title %}{% translate "Новини" %}{% if page_obj.number > 1 %} ({% blocktranslate with n=page_obj.number %}сторінка {{ n }}{% endblocktranslate %}){% endif %} — Укратомприлад{% endblock %}
-{% block description %}{% translate "Новини компанії." %}{% endblock %}
+{% block seo %}{% translate "Новини" as t %}{% translate "Новини компанії." as d %}{% seo_meta title=t description=d %}{% endblock %}
 {% block content %}
 <section class="pagehead"><div class="wrap">
   {% translate "Новини" as current %}{% include "includes/crumbs.html" %}

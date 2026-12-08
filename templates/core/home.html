@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% load i18n site_tags %}
+{% block seo %}{% seo_meta %}
+  {% organization_ld %}{% endblock %}
 {% block content %}
 <section class="hero">
   <canvas class="chamber" aria-hidden="true"></canvas>

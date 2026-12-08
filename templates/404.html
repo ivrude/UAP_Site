@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Сторінку не знайдено" %} — Укратомприлад{% endblock %}
-{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% load site_tags %}{% block seo %}{% translate "Сторінку не знайдено" as t %}{% seo_meta title=t noindex=True %}{% endblock %}
 {% block content %}
 <section class="pagehead"><div class="wrap">
   <div class="big" aria-hidden="true">404</div>

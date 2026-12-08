@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block title %}{% translate "Вакансії" %} — Укратомприлад{% endblock %}
-{% block description %}{% translate "Приєднуйтесь до команди." %}{% endblock %}
+{% block seo %}{% translate "Вакансії" as t %}{% translate "Приєднуйтесь до команди." as d %}{% seo_meta title=t description=d %}{% endblock %}
 {% block content %}
 <section class="pagehead"><div class="wrap">
   {% translate "Вакансії" as current %}{% include "includes/crumbs.html" %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n site_tags %}
 {% block title %}{{ vacancy.title }} — {% translate "Вакансії" %} — Укратомприлад{% endblock %}
-{% block description %}{{ vacancy.summary }}{% endblock %}
+{% block seo %}{% seo_meta title=vacancy.title description=vacancy.summary %}{% endblock %}
 {% block content %}
 <section class="pagehead"><div class="wrap">
   {% url 'vacancies:list' as parent_url %}{% translate "Вакансії" as parent_title %}{% with current=vacancy.title %}{% include "includes/crumbs.html" %}{% endwith %}

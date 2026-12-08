@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n site_tags %}
 {% block title %}{{ project.title }} — Укратомприлад{% endblock %}
-{% block description %}{{ project.summary }}{% endblock %}
+{% block seo %}{% if project.cover %}{% seo_meta title=project.title description=project.summary image=project.cover og_type="article" %}{% else %}{% seo_meta title=project.title description=project.summary image=images.0.image og_type="article" %}{% endif %}{% endblock %}
 {% block content %}
 {% with has_media=images|default:project.cover %}
 <section class="pagehead{% if has_media %} overlap{% endif %}"><div class="wrap">

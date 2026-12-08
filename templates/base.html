@@ -1,4 +1,4 @@
-{% load i18n static %}<!DOCTYPE html>
+{% load i18n static site_tags %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {# TODO: official English company name — owner will provide it #}
   <title>{% block title %}Укратомприлад — {% translate "Корпорація «Українські атомні прилади та системи»" %}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{% translate "Проєктуємо, виготовляємо та супроводжуємо системи радіаційного контролю, об’єкти атомної та теплової енергетики — від Чорнобильської зони відчуження до міст України." %}{% endblock %}">
+  {% block seo %}{% seo_meta %}{% endblock %}
   <link rel="preload" href="{% static 'fonts/ibm-plex-sans-cyrillic-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <script src="{% static 'js/site.js' %}" defer></script>
