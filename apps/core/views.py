@@ -1,9 +1,10 @@
 import logging
 
 from django.db import connection
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET
 
 from apps.contact.forms import ContactForm
@@ -77,3 +78,10 @@ def robots_txt(request):
         lines += [f"Disallow: /{code}/contact/" for code, _name in settings.LANGUAGES]
         lines += ["", f"Sitemap: {absolute(request, reverse('sitemap'))}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+@csrf_exempt  # nothing is ever accepted, so there is nothing to protect
+def editor_upload_disabled(request):
+    """Stub for django-ckeditor-5's image upload: the toolbar has no images, and the library's own view
+    stores files under the uploader's file name without our content checks."""
+    return JsonResponse({"error": {"message": "Uploads are disabled."}}, status=403)

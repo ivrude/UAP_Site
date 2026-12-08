@@ -1,5 +1,7 @@
 from django.contrib.auth.models import User
 from django.core.cache import cache
+from django.core.files.storage import default_storage
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 
 from apps.core.html import clean_html
@@ -106,3 +108,20 @@ class AdminLoginThrottleTests(TestCase):
         for i in range(2):
             self.login(ip=f"10.0.3.{i}")
         self.assertEqual(self.login(password="correct-horse-battery", ip="10.0.4.1").status_code, 302)
+
+
+class EditorUploadDisabledTests(TestCase):
+    def test_upload_refused_even_for_superuser(self):
+        user = User.objects.create_superuser("boss", "boss@example.com", "correct-horse-battery")
+        self.client.force_login(user)
+        upload = SimpleUploadedFile("x.html", b"GIF89a<script>alert(1)</script>", content_type="image/gif")
+        r = self.client.post("/ckeditor5/image_upload/", {"upload": upload})
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(default_storage.exists("x.html"))
+
+    def test_admin_editor_still_renders(self):
+        user = User.objects.create_superuser("boss", "boss@example.com", "correct-horse-battery")
+        self.client.force_login(user)
+        r = self.client.get("/admin/news/newspost/add/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "/ckeditor5/image_upload/")

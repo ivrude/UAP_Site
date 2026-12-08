@@ -6,14 +6,16 @@ from django.urls import include, path, re_path
 from django.views.static import serve
 
 from apps.core.sitemaps import sitemaps
-from apps.core.views import healthz, robots_txt
+from apps.core.views import editor_upload_disabled, healthz, robots_txt
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz/", healthz, name="healthz"),
     path("robots.txt", robots_txt, name="robots"),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
-    path("ckeditor5/", include("django_ckeditor_5.urls")),
+    # Images inside rich text are not used: the editor's upload endpoint is replaced by a stub that always
+    # refuses (same URL name, so the CKEditor widget still renders).
+    path("ckeditor5/image_upload/", editor_upload_disabled, name="ck_editor_5_upload_file"),
 ]
 
 urlpatterns += i18n_patterns(
