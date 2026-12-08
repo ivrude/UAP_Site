@@ -303,7 +303,6 @@ a.chip{text-decoration:none;transition:border-color var(--t-fast) var(--ease),co
 a.chip:hover{border-color:var(--field-line);color:var(--text)}
 .empty{color:var(--muted)}
 .contact address{font-style:normal}
-@media (min-width:70.625em) and (max-width:81.1875em){.tools>.btn{display:none}}
 @media (max-width:63.75em){.team{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:53.75em){.team{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:42.5em){.lang a{min-height:44px}}
@@ -340,3 +339,61 @@ form{position:relative}
 .contact form .note{color:var(--muted)}
 .contact form .check a{color:var(--accent)}
 .contact form .form-msg a{color:inherit}
+
+/* ===== 14. Motion layer (prototype v3, DESIGN.md «Рух») ===== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.chamber{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{position:relative}
+html.fx .hero-copy>h1{animation:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;will-change:transform}
+.band{background:var(--navy-2);color:#fff;overflow:hidden;border-block:1px solid rgba(255,255,255,.12);padding:16px 0;margin-top:24px;position:relative}
+.band-track{display:flex;align-items:center;gap:40px;width:max-content;will-change:transform;white-space:nowrap}
+.band-track span{font:500 clamp(1.75rem,4vw,3.25rem)/1.1 var(--font);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(127,214,165,.85)}
+.band-track span:nth-of-type(even){color:#fff;-webkit-text-stroke:0}
+.band-track i{width:12px;height:12px;border-radius:50%;background:var(--signal);flex:none}
+.band+section{padding-top:clamp(48px,6vw,80px)}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s var(--ease);background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(31,111,68,.10),transparent 60%)}
+.spot:hover::after{opacity:1}
+.proj.spot:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,42,74,.12)}
+.proj.spot{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color var(--t-fast) var(--ease)}
+.proj .photo{transition:transform .5s var(--ease)}
+.proj:hover .photo{transform:scale(1.03)}
+.proj{overflow:hidden}
+h1,h2,h3{text-wrap:balance}
+main{animation:pagein .35s var(--ease) both}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{transition:transform .15s var(--ease),background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}}
+/* Tighter first screen so the marquee is visible on load (owner request) */
+/* Fact dividers: draw the translucent line over the card surface, not over the navy hero behind it */
+.facts{background:linear-gradient(var(--line),var(--line)) var(--surface)}
+.hero{padding:clamp(32px,3.5vw,48px) 0 clamp(64px,6vw,80px)}
+.hero .eyebrow{margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,4vw,3.25rem);margin-bottom:16px}
+.hero .acts{margin-top:24px}
+.fact{padding:20px 24px}
+.band{padding:12px 0;margin-top:16px}
+.band-track span{font-size:clamp(1.5rem,3.2vw,2.5rem)}
+@media (max-width:42.5em){
+  .hero{padding:24px 0 64px}
+  .hero h1{font-size:1.75rem;margin-bottom:12px}
+  .hero p{font-size:1rem}
+  .hero .acts{gap:8px;margin-top:20px}
+  .hero .acts .btn{min-height:44px;padding:10px 14px;font-size:.9375rem}
+  .fact{padding:12px 16px}
+  .fact b{font-size:1.5rem;margin-bottom:4px}
+  .fact span{font-size:.8125rem}
+  .band{padding:10px 0;margin-top:12px}
+  .band-track{gap:24px}
+  .band-track i{width:8px;height:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  main,.proj.spot,.proj .photo,.btn{animation:none;transition:none;transform:none!important}
+  .band-track{transform:none!important}
+}
