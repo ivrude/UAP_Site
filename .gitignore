@@ -1,6 +1,7 @@
 # Local-only project docs (kept out of git by owner's decision)
 CLAUDE.md
 design/uap-vidkrytka.html
+DESIGN.md
 
 # Secrets / env
 .env
